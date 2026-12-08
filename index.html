@@ -1,195 +1,1612 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#1e4de0">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="جوكر ستور">
-  <link rel="manifest" href="manifest.webmanifest">
-  <title>جوكر ستور | تسوق بذكاء</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeSpace — Learn by making</title>
+  <style>
+    :root {
+      --bg: #07090f;
+      --sidebar: #0b0e17;
+      --card: #101522;
+      --card-2: #151c2e;
+      --border: #1e2638;
+      --text: #f1f5f9;
+      --muted: #8b9bb4;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.16);
+      --ok: #22c55e;
+      --err: #ef4444;
+      --warn: #eab308;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: 245px 1fr;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background: var(--sidebar);
+      border-inline-end: 1px solid var(--border);
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 6px 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--ok);
+      color: #051109;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-weight: 800;
+      font-size: 15px;
+      margin: 0;
+    }
+
+    .brand-tag {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .nav-group-title {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: var(--muted);
+      padding: 8px 10px 4px;
+      text-transform: uppercase;
+    }
+
+    .side-btn {
+      width: 100%;
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid transparent;
+      border-radius: 9px;
+      padding: 8px 10px;
+      text-align: start;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      margin-bottom: 2px;
+    }
+
+    .side-btn:hover {
+      background: var(--card);
+      color: var(--text);
+    }
+
+    .side-btn.active {
+      background: var(--card-2);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .count-pill {
+      background: var(--card-2);
+      color: var(--muted);
+      font-size: 11px;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    .streak-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      margin-top: 12px;
+    }
+
+    .streak-dot {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--ok);
+      letter-spacing: 0.5px;
+    }
+
+    .profile-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* Main Area */
+    .main-area {
+      padding: 20px 24px 56px;
+      max-width: 1320px;
+      width: 100%;
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    button {
+      cursor: pointer;
+      font-weight: 700;
+      border-radius: 9px;
+      padding: 8px 13px;
+      font-size: 12.5px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+    }
+
+    button:hover:not(:disabled) {
+      border-color: var(--accent);
+    }
+
+    button.btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    button.btn-done {
+      background: rgba(34, 197, 94, 0.15);
+      color: var(--ok);
+      border-color: rgba(34, 197, 94, 0.45);
+    }
+
+    button:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    input, select, textarea {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 12px;
+      font-size: 13px;
+      width: 100%;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      align-items: center;
+    }
+
+    .toolbar input, .toolbar select {
+      width: auto;
+      min-width: 180px;
+      flex: 1 1 180px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+    }
+
+    .kpi-card small {
+      display: block;
+      color: var(--muted);
+      font-size: 11.5px;
+    }
+
+    .kpi-card strong {
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .progress-track {
+      height: 6px;
+      background: var(--card-2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    .stage-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .pill {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12.5px;
+    }
+
+    .pill.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .section-panel {
+      display: none;
+    }
+
+    .section-panel.active {
+      display: block;
+    }
+
+    .stage-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin: 20px 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stage-header h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 14px;
+    }
+
+    .course-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .course-card.done {
+      border-color: rgba(34, 197, 94, 0.55);
+    }
+
+    .course-card.locked {
+      opacity: 0.65;
+      border-style: dashed;
+    }
+
+    .card-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .icon-box {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .tag-chip {
+      background: var(--card-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.4px;
+    }
+
+    .card-title {
+      margin: 0 0 6px;
+      font-size: 15.5px;
+      font-weight: 800;
+    }
+
+    .card-desc {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+
+    .card-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--muted);
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    pre {
+      direction: ltr;
+      text-align: left;
+      background: #05070c;
+      color: #e2e8f0;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 11px;
+      overflow-x: auto;
+      font-size: 12px;
+      margin: 10px 0 0;
+      font-family: Consolas, monospace;
+    }
+
+    .quiz-box {
+      background: var(--sidebar);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px;
+      margin-top: 10px;
+    }
+
+    .opt-label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 6px;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+
+    .opt-label input {
+      width: auto;
+    }
+
+    .panel-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .lab-split {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+    }
+
+    textarea.lab-editor {
+      direction: ltr;
+      text-align: left;
+      min-height: 250px;
+      background: #05070c;
+      color: #f8fafc;
+      font-family: Consolas, monospace;
+      font-size: 13px;
+    }
+
+    iframe.lab-frame {
+      width: 100%;
+      min-height: 250px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+
+    .q-card {
+      background: var(--sidebar);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .q-opt {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-inline-end: 16px;
+      margin-top: 6px;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+
+    .q-opt input {
+      width: auto;
+    }
+
+    .muted { color: var(--muted); font-size: 12.5px; }
+    .ok { color: var(--ok); font-weight: 700; }
+    .err { color: var(--err); font-weight: 700; }
+    .warn { color: var(--warn); font-weight: 700; }
+
+    @media (max-width: 860px) {
+      .app-shell {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        position: static;
+        height: auto;
+      }
+    }
+  </style>
 </head>
 <body>
-  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
-  <style>
-    :root{--ink:#171717;--paper:#f7f5f0;--line:#dfddd6;--red:#e4472b;--green:#21785a;--yellow:#f2c94c;--muted:#77766f}
-    *{box-sizing:border-box}body{margin:0;color:var(--ink);background:radial-gradient(circle at 10% 8%,rgba(242,201,76,.18),transparent 20rem),var(--paper);font-family:Tahoma,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}
-    .announcement{min-height:38px;display:grid;place-items:center;padding:8px 12px;text-align:center;background:var(--ink);color:#fff;font-size:13px}
-    header{height:74px;display:flex;align-items:center;gap:12px;max-width:1180px;margin:auto;padding:0 20px}.brand{display:flex;align-items:center;gap:9px;font-size:21px;font-weight:900}.brand-mark{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;color:#fff;background:var(--red);transform:rotate(-5deg)}
-    .search{flex:1;max-width:530px;margin-inline-start:auto;position:relative}.search i{position:absolute;right:13px;top:12px;width:19px;color:var(--muted)}.search input{width:100%;height:44px;border:1px solid var(--line);border-radius:6px;background:#fff;padding:0 44px 0 14px;outline:none}.search input:focus{border-color:var(--ink)}
-    .icon-btn{width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:#fff;display:grid;place-items:center;position:relative}.icon-btn i{width:20px}.cart-count{position:absolute;left:-4px;top:-5px;min-width:19px;height:19px;display:grid;place-items:center;border-radius:20px;background:var(--red);color:#fff;font-size:11px;border:2px solid #fff}
-    main{max-width:1180px;margin:auto;padding:24px 20px 70px}.hero{min-height:330px;display:grid;grid-template-columns:1fr 1.05fr;overflow:hidden;border-radius:8px;background:#dfe9dc}.hero-copy{padding:58px 54px 42px;align-self:center}.eyebrow{color:var(--green);font-weight:800;font-size:13px}.hero h1{max-width:480px;margin:12px 0 14px;font-size:clamp(38px,5vw,68px);line-height:1.05}.hero p{max-width:470px;color:#4e514a;line-height:1.8;margin:0 0 24px}.hero-media{min-height:330px}.hero-media img{width:100%;height:100%;object-fit:cover}
-    .primary-btn,.secondary-btn{min-height:46px;border:0;border-radius:5px;padding:0 20px;font-weight:800}.primary-btn{background:var(--ink);color:#fff}.secondary-btn{background:#fff;color:var(--ink);border:1px solid var(--line)}
-    .toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:42px 0 18px}.toolbar h2{margin:0;font-size:27px}.filters{display:flex;gap:8px}.filter{border:1px solid var(--line);background:#fff;border-radius:30px;height:38px;padding:0 14px;color:var(--muted)}.filter.active{background:var(--ink);color:#fff;border-color:var(--ink)}
-    .products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.product{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;transition:.18s}.product:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(23,23,23,.08)}.product-image{aspect-ratio:1/1.05;background:#eee;overflow:hidden;position:relative}.product-image img{width:100%;height:100%;object-fit:cover}.badge{position:absolute;top:10px;right:10px;border-radius:4px;background:var(--yellow);padding:6px 8px;font-size:11px;font-weight:900}.product-info{padding:14px}.product-category{color:var(--muted);font-size:12px}.product h3{min-height:40px;margin:7px 0 12px;font-size:16px}.product-bottom{display:flex;align-items:center;justify-content:space-between}.price{font-size:20px;font-weight:900}.add-btn{width:40px;height:40px;border:0;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center}.add-btn i{width:19px}
-    .drawer-backdrop,.modal-backdrop{position:fixed;inset:0;z-index:30;background:rgba(23,23,23,.36);opacity:0;pointer-events:none;transition:.2s}.drawer-backdrop.open,.modal-backdrop.open{opacity:1;pointer-events:auto}.drawer{position:absolute;top:0;left:0;width:min(420px,92vw);height:100%;background:var(--paper);padding:20px;transform:translateX(-100%);transition:.25s;display:flex;flex-direction:column}.drawer-backdrop.open .drawer{transform:translateX(0)}.drawer-header,.modal-header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:14px}.drawer-header h2,.modal-header h2{margin:0}.cart-items{flex:1;overflow:auto;padding:14px 0}.cart-item{display:grid;grid-template-columns:68px 1fr auto;gap:10px;align-items:center;margin-bottom:12px}.cart-item img{width:68px;height:68px;object-fit:cover;border-radius:6px}.cart-item-name{font-weight:800;font-size:14px}.cart-item-price{color:var(--muted);font-size:13px;margin-top:5px}.qty{display:flex;align-items:center;gap:7px}.qty button{width:28px;height:28px;border:1px solid var(--line);background:#fff;border-radius:50}.cart-footer{border-top:1px solid var(--line);padding-top:14px}.total{display:flex;justify-content:space-between;font-size:20px;font-weight:900;margin-bottom:12px}.cart-footer .primary-btn{width:100%}
-    .modal-backdrop{z-index:40;display:grid;place-items:center;background:rgba(23,23,23,.58);padding:18px}.modal{width:min(720px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:8px;padding:20px}.login-form{max-width:360px;margin:30px auto 10px}.login-form input,.form-grid input,.form-grid textarea,.form-grid select{width:100%;height:44px;border:1px solid var(--line);border-radius:5px;background:#fff;padding:0 12px;margin:8px 0;outline:none}.form-grid textarea{height:80px;padding-top:10px;resize:vertical}.login-form .primary-btn{width:100%;margin-top:8px}.login-error{color:#b02a20;min-height:20px;font-size:13px}.admin-layout{display:none}.admin-layout.active{display:block}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.form-grid label{font-size:13px;font-weight:800}.full{grid-column:1/-1}.admin-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}.admin-list{margin-top:24px;border-top:1px solid var(--line)}.admin-row{display:grid;grid-template-columns:52px 1fr 100px 90px;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0}.admin-row img{width:52px;height:52px;object-fit:cover;border-radius:5px}.row-actions{display:flex;gap:6px;justify-content:flex-end}.row-actions button{width:34px;height:34px;border:1px solid var(--line);border-radius:50%;background:#fff;display:grid;place-items:center}.row-actions i{width:16px}.empty{text-align:center;color:var(--muted);padding:60px 10px}
-    .toast{position:fixed;z-index:60;bottom:24px;right:24px;background:var(--ink);color:#fff;border-radius:5px;padding:12px 16px;opacity:0;transform:translateY(10px);transition:.2s}.toast.show{opacity:1;transform:none}
-    body{--cobalt:#1e4de0;--coral:#ff7043;--cream:#f4f1e8}.top-strip{min-height:40px;background:#163c2e;color:#fff;display:flex;justify-content:center;align-items:center;gap:18px;font-size:12px}.top-strip b{color:#ffd66b}.nav-wrap{position:sticky;top:0;z-index:25;background:rgba(247,245,240,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(23,23,23,.08)}header{height:78px}.brand-mark{background:var(--cobalt);border-radius:10px;transform:rotate(0)}.search input{height:46px;border:0;background:#ebe8df;border-radius:30px;padding-inline:48px 18px}.search i{right:18px}.icon-btn{border:0;background:#ebe8df}.hero{position:relative;min-height:390px;border-radius:0;background:#e8edff;isolation:isolate}.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#e8edff 0 58%,transparent 58%),radial-gradient(circle at 82% 35%,rgba(30,77,224,.18),transparent 12rem)}.hero-copy{padding:48px}.hero h1{font-size:clamp(42px,5vw,72px);letter-spacing:-2px}.hero-copy .eyebrow{color:var(--cobalt)}.hero-media{border-radius:0 0 0 36px}.primary-btn{background:var(--cobalt);border-radius:30px}.secondary-btn{border-radius:30px}.toolbar{margin-top:32px}.filter{border:0;background:#ebe8df}.filter.active{background:var(--cobalt)}.products{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}.product{border:0;border-radius:8px}.product-image{aspect-ratio:1/1}.product:hover{box-shadow:0 18px 45px rgba(30,77,224,.12)}.badge{background:var(--coral);color:#fff}.add-btn{background:var(--cobalt)}.wishlist-btn{border:0;background:#ebe8df}.product-actions{gap:5px}.utilities{display:flex;align-items:center;gap:8px}.sort-select{height:38px;border:0;border-radius:30px;background:#ebe8df;padding:0 14px;outline:0}.promo-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.promo-card{min-height:100px;padding:18px;border-radius:8px;background:#fff;display:flex;align-items:center;gap:12px}.promo-card i{width:25px;color:var(--cobalt)}.promo-card strong{display:block}.promo-card small{color:var(--muted)}.flash-sale{margin:28px 0 0;padding:18px 20px;border-radius:8px;background:#171717;color:#fff;display:flex;justify-content:space-between;align-items:center}.flash-sale strong{color:#ffd66b}.countdown{display:flex;gap:7px}.countdown span{min-width:44px;height:44px;border:1px solid #5c5c5c;border-radius:6px;display:grid;place-items:center;font-weight:900}.floating-tools{position:fixed;z-index:29;right:18px;bottom:92px;display:flex;flex-direction:column;gap:8px}.floating-tools button{width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:#fff;display:grid;place-items:center}.floating-tools i{width:18px}.quick-view{position:absolute;inset:auto 12px 12px;height:42px;border:0;border-radius:30px;background:rgba(255,255,255,.94);opacity:0;transform:translateY(8px);transition:.2s}.product:hover .quick-view{opacity:1;transform:none}.chips{display:flex;gap:8px;margin:18px 0}.chip{height:34px;border:1px solid var(--line);border-radius:30px;background:#fff;padding:0 12px}.chip.active{background:var(--cobalt);border-color:var(--cobalt);color:#fff}.coupon-box{display:flex;gap:8px;margin:12px 0}.coupon-box input{flex:1;height:44px;border:1px solid var(--line);border-radius:5px;padding:0 12px}.checkout-grid{display:grid;grid-template-columns:1fr 300px;gap:18px}.checkout-fields input,.checkout-fields select{width:100%;height:44px;border:1px solid var(--line);border-radius:5px;padding:0 12px;margin:5px 0}.checkout-summary{border:1px solid var(--line);border-radius:8px;padding:16px;height:max-content}.payment-options{display:flex;gap:8px;margin:10px 0}.payment-options label{flex:1;border:1px solid var(--line);border-radius:6px;padding:10px;text-align:center}.payment-options input{height:auto;width:auto;margin:0}.compare-bar{position:fixed;z-index:45;bottom:18px;left:50%;transform:translate(-50%,130%);width:min(620px,calc(100% - 24px));min-height:72px;background:var(--ink);color:#fff;border-radius:8px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;transition:.25s}.compare-bar.open{transform:translate(-50%,0)}.compare-items{display:flex;gap:8px}.compare-item{width:48px;height:48px;border:2px solid #fff;border-radius:6px;object-fit:cover}.recently-viewed{display:flex;gap:10px;overflow:auto;padding:8px 0 18px}.recent-card{min-width:140px;border:1px solid var(--line);border-radius:8px;background:#fff;padding:8px}.recent-card img{width:100%;height:105px;object-fit:cover;border-radius:5px}.dark{--paper:#171717;--ink:#f5f5f2;--line:#454545;background:#171717;color:#f5f5f2}.dark header,.dark .nav-wrap,.dark .product,.dark .chat-panel,.dark .modal,.dark .compare-bar{background:#232323}.dark .search input,.dark .icon-btn,.dark .filter,.dark .wishlist-btn,.dark .sort-select,.dark .promo-card,.dark .recent-card,.dark .chips .chip{background:#343434;color:#fff}.dark .hero{background:#293d70}.dark .hero:after{background:linear-gradient(90deg,#293d70 0 58%,transparent 58%)}
-    .wishlist-count{position:absolute;left:-4px;top:-5px;min-width:19px;height:19px;display:grid;place-items:center;border-radius:20px;background:var(--green);color:#fff;font-size:11px;border:2px solid #fff}
-    .welcome{position:fixed;z-index:100;inset:0;display:grid;place-items:center;padding:20px;background:rgba(23,23,23,.72);opacity:1;transition:.45s}.welcome.hidden{opacity:0;pointer-events:none}.welcome-card{width:min(520px,100%);text-align:center;background:#fff;border-radius:8px;padding:38px 28px;transform:translateY(0);animation:welcomeIn .7s cubic-bezier(.2,.8,.2,1)}.welcome-card h2{font-size:38px;margin:10px 0}.welcome-card p{color:var(--muted);line-height:1.8}.welcome-icon{width:68px;height:68px;margin:auto;border-radius:50%;display:grid;place-items:center;background:var(--yellow);transform:rotate(-8deg)}@keyframes welcomeIn{from{opacity:0;transform:translateY(28px) scale(.96)}to{opacity:1;transform:none}}
-    .hero-copy>*{animation:copyIn .7s both}.hero-copy h1{animation-delay:.12s}.hero-copy p{animation-delay:.22s}.hero-copy button{animation-delay:.32s}.hero-media img{animation:heroImage 1.1s both}@keyframes copyIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}@keyframes heroImage{from{transform:scale(1.08);opacity:.7}to{transform:none;opacity:1}}
-    .product-actions{display:flex;gap:8px}.wishlist-btn{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;background:#fff;display:grid;place-items:center}.wishlist-btn i{width:18px}.wishlist-btn.active{background:#fee7e1;border-color:#efb7aa;color:var(--red)}.product-image{cursor:pointer}.rating{color:#c58a12;font-size:13px;margin:5px 0}.rating span{color:var(--muted);margin-right:5px}
-    .product-modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.product-modal-grid img{width:100%;aspect-ratio:1;border-radius:8px;object-fit:cover}.product-modal-info h2{margin:8px 0}.product-modal-info p{color:var(--muted);line-height:1.8}.stars button{border:0;background:transparent;padding:3px;color:#c58a12;font-size:24px}.stock{display:inline-block;padding:6px 9px;border-radius:20px;background:#e8f3ed;color:var(--green);font-size:12px;font-weight:800}
-    .chat-launcher{position:fixed;z-index:35;bottom:22px;left:22px;width:58px;height:58px;border:0;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;box-shadow:0 12px 35px rgba(23,23,23,.22)}.chat-launcher i{width:24px}.chat-panel{position:fixed;z-index:50;bottom:92px;left:22px;width:min(360px,calc(100vw - 44px));height:480px;max-height:calc(100vh - 120px);border:1px solid var(--line);border-radius:8px;background:#fff;box-shadow:0 18px 50px rgba(23,23,23,.18);display:none;flex-direction:column;overflow:hidden}.chat-panel.open{display:flex}.chat-header{display:flex;align-items:center;justify-content:space-between;padding:13px 14px;border-bottom:1px solid var(--line)}.chat-header strong{display:block}.chat-header small{color:var(--green)}.chat-messages{flex:1;overflow:auto;padding:14px;background:#f7f7f4}.message{max-width:82%;width:max-content;margin-bottom:8px;padding:9px 11px;border-radius:10px 10px 10px 2px;background:#fff;border:1px solid var(--line);font-size:13px}.message.admin{margin-right:auto;margin-left:0;border-radius:10px 10px 2px 10px;background:var(--ink);color:#fff}.chat-form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}.chat-form input{flex:1;height:42px;border:1px solid var(--line);border-radius:22px;padding:0 12px}.chat-form button{width:42px;height:42px;border:0;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center}.chat-form i{width:18px}
-    .admin-chat{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}.admin-chat-row{display:flex;gap:8px;margin-top:8px}.admin-chat-row input{flex:1;height:42px;border:1px solid var(--line);border-radius:5px;padding:0 10px}.admin-chat-log{max-height:150px;overflow:auto;background:#f7f7f4;padding:8px;border-radius:5px;margin-top:8px}.order-track{display:flex;gap:7px;margin-top:12px}.order-track span{flex:1;height:6px;border-radius:5px;background:var(--line)}.order-track span.done{background:var(--green)}
-    @media(max-width:900px){.products{grid-template-columns:repeat(3,minmax(0,1fr))}.hero-copy{padding:42px 32px}}
-    @media(max-width:680px){header{height:66px;gap:8px}.brand span{display:none}.search{max-width:none}main{padding:12px 12px 50px}.hero{grid-template-columns:1fr}.hero-copy{padding:34px 24px 28px}.hero h1{font-size:42px}.hero-media{min-height:220px}.toolbar{align-items:flex-start;flex-direction:column}.filters{width:100%;overflow-x:auto}.filter{white-space:nowrap}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product-info{padding:11px}.product h3{font-size:14px}.price{font-size:17px}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.admin-row{grid-template-columns:52px 1fr 90px}.announcement{font-size:12px}.product-modal-grid{grid-template-columns:1fr}.chat-panel{bottom:82px;left:12px;width:calc(100vw - 24px)}.chat-launcher{bottom:14px;left:12px}.welcome-card h2{font-size:30px}}
-  </style>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div>
+        <div class="brand-row">
+          <div class="brand-mark" id="sideBadge">&lt;/&gt;</div>
+          <div>
+            <h1 class="brand-name" id="sideBrandName">CodeSpace</h1>
+            <div class="brand-tag" id="sideBrandSub">Learn by making</div>
+          </div>
+        </div>
 
-  <div class="top-strip"><span>توصيل سريع لجميع المحافظات</span><span>•</span><b>خصم إضافي 10% عند الدفع</b><span>•</span><span>استبدال خلال 14 يومًا</span></div>
-  <div class="announcement" id="announcement">شحن مجاني للطلبات فوق 500 ج.م</div>
-  <div class="nav-wrap"><header>
-    <div class="brand"><div class="brand-mark">J</div><span>جوكر ستور</span></div>
-    <div class="search"><i data-lucide="search"></i><input id="searchInput" type="search" placeholder="ابحث عن منتج..." aria-label="بحث"></div>
-    <button class="icon-btn" id="wishlistBtn" title="المفضلة" aria-label="المفضلة"><i data-lucide="heart"></i><span class="wishlist-count" id="wishlistCount">0</span></button>
-    <button class="icon-btn" id="adminBtn" title="لوحة الإدارة" aria-label="لوحة الإدارة"><i data-lucide="settings"></i></button>
-    <button class="icon-btn" id="accountBtn" title="حسابي" aria-label="حسابي"><i data-lucide="user"></i></button>
-    <button class="icon-btn" id="themeBtn" title="المظهر" aria-label="تبديل المظهر"><i data-lucide="moon"></i></button>
-    <button class="icon-btn" id="cartBtn" title="سلة المشتريات" aria-label="سلة المشتريات"><i data-lucide="shopping-bag"></i><span class="cart-count" id="cartCount">0</span></button>
-  </header></div>
+        <div class="nav-group-title" id="grpWorkspace">WORKSPACE</div>
+        <button type="button" class="side-btn active" data-panel="overviewPanel" id="navOverview">
+          <span>Overview</span>
+        </button>
+        <button type="button" class="side-btn" data-panel="overviewPanel" id="navExplore">
+          <span>Explore lessons</span>
+          <span class="count-pill" id="sideTotalCount">15</span>
+        </button>
+        <button type="button" class="side-btn" data-panel="labPanel" id="navLab">
+          <span>Code lab</span>
+        </button>
+        <button type="button" class="side-btn" data-panel="builderPanel" id="navBuilder">
+          <span>Add &amp; customize</span>
+        </button>
+        <button type="button" class="side-btn" data-panel="quizPanel" id="navQuiz">
+          <span>Daily challenge</span>
+        </button>
 
-  <main>
-    <section class="hero">
-      <div class="hero-copy"><div class="eyebrow">مجموعة الموسم</div><h1>اختياراتك اليومية، بطابع مختلف.</h1><p>منتجات مختارة بعناية، جودة حقيقية، وتوصيل سريع لباب بيتك.</p><button class="primary-btn" onclick="document.querySelector('.toolbar').scrollIntoView({behavior:'smooth'})">تسوق الآن</button></div>
-      <div class="hero-media"><img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1000&q=85" alt="واجهة متجر"></div>
-    </section>
-    <section class="flash-sale"><div><strong>عرض اليوم</strong><span> عروض تنتهي قريبًا</span></div><div class="countdown"><span id="hours">08</span><span id="minutes">42</span><span id="seconds">59</span></div></section>
-    <div class="promo-row"><div class="promo-card"><i data-lucide="truck"></i><div><strong>توصيل سريع</strong><small>خلال 2-4 أيام</small></div></div><div class="promo-card"><i data-lucide="shield-check"></i><div><strong>دفع آمن</strong><small>حماية كاملة للطلب</small></div></div><div class="promo-card"><i data-lucide="rotate-ccw"></i><div><strong>استبدال سهل</strong><small>خلال 14 يومًا</small></div></div></div>
-    <div class="toolbar"><div><div class="eyebrow">اختياراتنا لك</div><h2>المنتجات الجديدة</h2></div><div class="utilities"><div class="filters" id="filters"></div><select class="sort-select" id="sortSelect" aria-label="ترتيب المنتجات"><option value="featured">الأفضل ترتيبًا</option><option value="low">السعر: الأقل</option><option value="high">السعر: الأعلى</option><option value="name">اسم المنتج</option></select></div></div>
-    <div class="chips" id="chips"><button class="chip active" data-price="all">الكل</button><button class="chip" data-price="under500">أقل من 500</button><button class="chip" data-price="500to1000">500 إلى 1000</button><button class="chip" data-price="over1000">أكثر من 1000</button></div>
-    <section class="products" id="products"></section>
-    <h2>شاهدت مؤخرًا</h2><section class="recently-viewed" id="recentlyViewed"></section>
-  </main>
+        <div class="nav-group-title" id="grpYourSpace">YOUR SPACE</div>
+        <button type="button" class="side-btn" data-panel="progressPanel" id="navProgress">
+          <span>Progress</span>
+        </button>
+        <button type="button" class="side-btn" data-panel="authPanel" id="navAccount">
+          <span>Account</span>
+        </button>
 
-  <div class="drawer-backdrop" id="cartBackdrop"><aside class="drawer">
-    <div class="drawer-header"><h2>سلة المشتريات</h2><button class="icon-btn" id="closeCart" aria-label="إغلاق"><i data-lucide="x"></i></button></div>
-    <div class="cart-items" id="cartItems"></div>
-    <div class="cart-footer"><div class="coupon-box"><input id="couponInput" placeholder="كود الخصم"><button class="secondary-btn" id="applyCoupon">تطبيق</button></div><div class="total"><span>الإجمالي</span><span id="cartTotal">0 ج.م</span></div><button class="primary-btn" id="checkoutBtn">إتمام الطلب والدفع</button></div>
-  </aside></div>
+        <div class="streak-box">
+          <div class="streak-dot">● LITTLE BY LITTLE</div>
+          <div class="muted" style="margin-top:4px;" id="streakText">Solve each lesson quiz to unlock the next lesson.</div>
+        </div>
+      </div>
 
-  <div class="modal-backdrop" id="productBackdrop"><section class="modal">
-    <div class="modal-header"><h2>تفاصيل المنتج</h2><button class="icon-btn" id="closeProduct" aria-label="إغلاق"><i data-lucide="x"></i></button></div>
-    <div id="productModalContent"></div>
-  </section></div>
+      <div class="profile-box" id="sidebarProfileBtn" style="cursor:pointer;">
+        <div class="avatar" id="sideAvatar">M</div>
+        <div>
+          <div style="font-size:12.5px;font-weight:800;" id="sideUserTitle">My learning space</div>
+          <div class="muted" id="sideUserSub">Guest • Level 1</div>
+        </div>
+      </div>
+    </aside>
 
-  <div class="modal-backdrop" id="accountBackdrop"><section class="modal" style="max-width:480px"><div class="modal-header"><h2>حسابي</h2><button class="icon-btn" id="closeAccount" aria-label="إغلاق"><i data-lucide="x"></i></button></div><div class="login-form"><input id="accountName" placeholder="الاسم الكامل"><input id="accountPhone" type="tel" placeholder="رقم الهاتف"><input id="accountEmail" type="email" placeholder="البريد الإلكتروني"><button class="primary-btn" id="saveAccount">حفظ الحساب</button></div></section></div>
+    <!-- Main Workspace -->
+    <main class="main-area">
+      <div class="top-bar">
+        <div>
+          <strong id="pageHeadline" style="font-size:17px;">Overview</strong>
+          <div class="muted" id="pageSubline">15 interactive lessons across HTML, JS, and C++</div>
+        </div>
+        <div class="top-actions">
+          <button type="button" id="langBtn">عربي</button>
+          <button type="button" id="resetBtn">Reset progress</button>
+          <button type="button" class="btn-primary" id="quickAddBtn">+ Add lesson</button>
+        </div>
+      </div>
 
-  <div class="modal-backdrop" id="checkoutBackdrop"><section class="modal"><div class="modal-header"><h2>إتمام الطلب</h2><button class="icon-btn" id="closeCheckout" aria-label="إغلاق"><i data-lucide="x"></i></button></div><div class="checkout-grid"><div class="checkout-fields"><input id="checkoutName" placeholder="اسم المستلم"><input id="checkoutPhone" placeholder="رقم الهاتف"><input id="checkoutAddress" placeholder="العنوان بالتفصيل"><input id="checkoutCity" placeholder="المحافظة / المدينة"><select id="deliveryType"><option>توصيل عادي - 30 ج.م</option><option>توصيل سريع - 60 ج.م</option><option>استلام من الفرع - مجاني</option></select><textarea id="checkoutNotes" placeholder="ملاحظات الطلب" style="width:100%;min-height:80px;border:1px solid var(--line);border-radius:5px;padding:10px"></textarea><div class="payment-options"><label><input type="radio" name="payment" value="الدفع عند الاستلام" checked> عند الاستلام</label><label><input type="radio" name="payment" value="فودافون كاش"> فودافون كاش</label><label><input type="radio" name="payment" value="بطاقة"> بطاقة</label></div></div><div class="checkout-summary"><h3>ملخص الطلب</h3><div id="checkoutItems"></div><div class="total"><span>الإجمالي</span><span id="checkoutTotal">0 ج.م</span></div><button class="primary-btn" id="placeOrder" style="width:100%">تأكيد الطلب</button></div></div></section></div>
+      <!-- KPIs -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <small id="kpiUserLbl">Active user</small>
+          <strong id="kpiUser">Guest</strong>
+        </div>
+        <div class="kpi-card">
+          <small id="kpiDoneLbl">Completed lessons</small>
+          <strong id="kpiDone">0 / 15</strong>
+        </div>
+        <div class="kpi-card">
+          <small id="kpiPctLbl">Completion</small>
+          <strong id="kpiPct">0%</strong>
+        </div>
+        <div class="kpi-card">
+          <small id="kpiQuizLbl">Challenge score</small>
+          <strong id="kpiQuiz">Not taken</strong>
+        </div>
+      </div>
+      <div class="progress-track">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
 
-  <div class="modal-backdrop" id="adminBackdrop"><section class="modal">
-    <div class="modal-header"><h2 id="adminTitle">دخول الإدارة</h2><button class="icon-btn" id="closeAdmin" aria-label="إغلاق"><i data-lucide="x"></i></button></div>
-    <form class="login-form" id="loginForm"><input id="passwordInput" type="password" placeholder="كلمة مرور الإدارة" autocomplete="current-password"><div class="login-error" id="loginError"></div><button class="primary-btn" type="submit">دخول</button></form>
-    <div class="admin-layout" id="adminLayout">
-      <div class="form-grid">
-        <label class="full">إعلان المتجر<input id="announcementInput" type="text" placeholder="مثال: خصم 20% هذا الأسبوع"></label>
-        <label>رقم واتساب الطلبات<input id="whatsappNumberInput" type="tel" placeholder="201000000000"></label>
-        <label>إشعارات الطلبات<button class="secondary-btn" id="enableNotifications" type="button" style="display:block;width:100%;margin-top:8px">تفعيل الإشعارات</button></label>
-        <label>اسم المنتج<input id="productName" type="text"></label><label>السعر (ج.م)<input id="productPrice" type="number" min="0" step="1"></label>
-        <label>القسم<select id="productCategory"><option>ملابس</option><option>إكسسوارات</option><option>أحذية</option><option>منزل</option></select></label>
-        <label>رابط الصورة<input id="productImage" type="url" placeholder="https://..."></label>
-        <label class="full">التفاصيل<textarea id="productDescription" placeholder="وصف مختصر للمنتج"></textarea></label>
-      </div><input id="editingId" type="hidden"><div class="admin-actions"><button class="secondary-btn" id="cancelEdit">إلغاء</button><button class="primary-btn" id="saveProduct">حفظ المنتج</button></div><div class="admin-list" id="adminList"></div>
-      <div class="admin-orders" style="margin-top:18px;border-top:1px solid var(--line);padding-top:14px"><h3>الطلبات الجديدة</h3><div id="adminOrders"></div></div>
-      <div class="admin-chat"><h3>الردود على الدردشة</h3><div class="admin-chat-log" id="adminChatLog"></div><div class="admin-chat-row"><input id="adminChatInput" placeholder="اكتب ردًا للعميل"><button class="primary-btn" id="sendAdminChat">إرسال</button></div></div>
-    </div>
-  </section></div>
-  <button class="chat-launcher" id="chatLauncher" title="دردشة مع المتجر" aria-label="دردشة مع المتجر"><i data-lucide="message-circle"></i></button>
-  <section class="chat-panel" id="chatPanel" aria-label="دردشة المتجر">
-    <div class="chat-header"><div><strong>مساعد جوكر ستور</strong><small>متاح الآن</small></div><button class="icon-btn" id="closeChat" aria-label="إغلاق"><i data-lucide="x"></i></button></div>
-    <div class="chat-messages" id="chatMessages"></div>
-    <form class="chat-form" id="chatForm"><input id="chatInput" placeholder="اكتب رسالتك..." autocomplete="off"><button aria-label="إرسال"><i data-lucide="send"></i></button></form>
-  </section>
+      <!-- 1. Overview / Lessons Grid -->
+      <section class="section-panel active" id="overviewPanel">
+        <div class="stage-pills" id="stagePills"></div>
 
-  <div class="welcome" id="welcome"><div class="welcome-card"><div class="welcome-icon"><i data-lucide="sparkles"></i></div><h2>أهلًا بك في جوكر ستور</h2><p>اكتشف اختياراتنا الجديدة وتسوق بسهولة وحماية كاملة.</p><button class="primary-btn" id="startShopping">ابدأ التسوق</button></div></div>
+        <div class="toolbar">
+          <input type="text" id="searchInp" placeholder="Search lessons or language..." />
+          <select id="langSel">
+            <option value="ALL">All languages</option>
+          </select>
+        </div>
 
-  <div class="floating-tools"><button id="notificationsBtn" title="الإشعارات" aria-label="الإشعارات"><i data-lucide="bell"></i></button><button id="compareBtn" title="المقارنة" aria-label="المقارنة"><i data-lucide="columns-3"></i></button><button id="backTop" title="أعلى الصفحة" aria-label="أعلى الصفحة"><i data-lucide="arrow-up"></i></button></div>
-  <div class="compare-bar" id="compareBar"><div class="compare-items" id="compareItems"></div><div><strong id="compareCount">0 منتجات للمقارنة</strong><button class="primary-btn" id="clearCompare">مسح</button></div></div>
-  <div class="toast" id="toast"></div>
+        <div id="stagesList"></div>
+      </section>
+
+      <!-- 2. Code Lab -->
+      <section class="section-panel" id="labPanel">
+        <div class="panel-card">
+          <h2 style="margin:0 0 4px;" id="labHeading">Live Code Lab</h2>
+          <p class="muted" style="margin:0 0 12px;" id="labDesc">Click Try on any unlocked lesson or edit code directly and run.</p>
+          <div class="lab-split">
+            <div>
+              <textarea class="lab-editor" id="codeEditor"></textarea>
+              <div class="toolbar" style="margin-top:10px;margin-bottom:0;">
+                <button type="button" class="btn-primary" id="runCodeBtn">Run code</button>
+                <button type="button" id="copyCodeBtn">Copy</button>
+                <span class="muted" id="copyStatus"></span>
+              </div>
+            </div>
+            <iframe class="lab-frame" id="codePreview" title="Preview"></iframe>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Daily / Stage Quiz -->
+      <section class="section-panel" id="quizPanel">
+        <div class="panel-card">
+          <div class="toolbar" style="justify-content:space-between;">
+            <div>
+              <h2 style="margin:0;" id="quizHeading">Daily &amp; Stage Challenge</h2>
+              <p class="muted" style="margin:2px 0 0;" id="quizDesc">Answer questions by stage or full course and save your score.</p>
+            </div>
+            <select id="quizStageSel"></select>
+          </div>
+
+          <form id="fullQuizForm">
+            <div id="fullQuizList"></div>
+            <div class="toolbar" style="margin-top:12px;margin-bottom:0;">
+              <button type="submit" class="btn-primary" id="submitFullQuizBtn">Check score</button>
+              <button type="button" id="clearFullQuizBtn">Clear</button>
+            </div>
+          </form>
+          <p id="fullQuizResult" style="margin:12px 0 0;"></p>
+        </div>
+      </section>
+
+      <!-- 4. Progress -->
+      <section class="section-panel" id="progressPanel">
+        <div class="panel-card">
+          <h2 style="margin:0 0 6px;" id="progHeading">Learning Progress</h2>
+          <p class="muted" id="progDetails"></p>
+        </div>
+      </section>
+
+      <!-- 5. Account -->
+      <section class="section-panel" id="authPanel">
+        <div class="panel-card">
+          <h2 style="margin:0 0 6px;" id="authHeading">Account</h2>
+          <p class="muted" id="authDesc">Sign in or create an account to store progress locally in this browser.</p>
+
+          <div id="authOutBox">
+            <div class="toolbar">
+              <input type="text" id="authUser" placeholder="Username" />
+              <input type="password" id="authPass" placeholder="Password (4+ chars)" />
+              <button type="button" class="btn-primary" id="loginBtn">Sign in</button>
+              <button type="button" id="registerBtn">Create account</button>
+            </div>
+            <p id="authFeedback" class="muted" style="margin:0;"></p>
+          </div>
+
+          <div id="authInBox" style="display:none;">
+            <p style="margin:0 0 6px;"><strong id="currentAccountLabel"></strong></p>
+            <p class="muted" style="margin:0 0 12px;" id="currentAccountStats"></p>
+            <button type="button" id="logoutBtn">Sign out</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Add & Customize -->
+      <section class="section-panel" id="builderPanel">
+        <div class="panel-card">
+          <h2 style="margin:0 0 6px;" id="builderHeading">Flexible Builder — Add Stages, Lessons &amp; Export JSON</h2>
+          <p class="muted" style="margin:0 0 14px;" id="builderDesc">Customize branding, add new stages or lessons with unlock quizzes, or export/import JSON.</p>
+
+          <h3 style="margin:0 0 8px;">1. Branding</h3>
+          <div class="form-grid">
+            <div class="field">
+              <label>Site Name</label>
+              <input type="text" id="cfgNameInp" />
+            </div>
+            <div class="field">
+              <label>Subline</label>
+              <input type="text" id="cfgSubInp" />
+            </div>
+          </div>
+          <div class="toolbar">
+            <button type="button" class="btn-primary" id="saveCfgBtn">Save branding</button>
+            <span class="muted" id="cfgMsg"></span>
+          </div>
+
+          <hr style="border:none;border-top:1px solid var(--border);margin:16px 0;" />
+
+          <h3 style="margin:0 0 8px;">2. Add Stage</h3>
+          <div class="form-grid">
+            <div class="field">
+              <label>Stage Title (EN)</label>
+              <input type="text" id="stEnInp" placeholder="e.g. Stage 4: Mini Apps" />
+            </div>
+            <div class="field">
+              <label>Stage Title (AR)</label>
+              <input type="text" id="stArInp" placeholder="مثال: المرحلة 4: تطبيقات" />
+            </div>
+          </div>
+          <div class="toolbar">
+            <button type="button" class="btn-primary" id="addStageBtn">Add stage</button>
+            <span class="muted" id="stageMsg"></span>
+          </div>
+
+          <hr style="border:none;border-top:1px solid var(--border);margin:16px 0;" />
+
+          <h3 style="margin:0 0 8px;">3. Add Lesson</h3>
+          <div class="form-grid">
+            <div class="field">
+              <label>Stage</label>
+              <select id="lsStageSel"></select>
+            </div>
+            <div class="field">
+              <label>Language (HTML / JS / CPP / PY)</label>
+              <input type="text" id="lsLangInp" value="HTML" />
+            </div>
+            <div class="field">
+              <label>Badge Label</label>
+              <input type="text" id="lsBadgeInp" value="PRACTICE" />
+            </div>
+            <div class="field">
+              <label>Lesson Title</label>
+              <input type="text" id="lsTitleInp" placeholder="Lesson title" />
+            </div>
+            <div class="field">
+              <label>Short Description</label>
+              <input type="text" id="lsDescInp" placeholder="What this lesson covers" />
+            </div>
+            <div class="field">
+              <label>Runnable in Code Lab?</label>
+              <select id="lsRunSel">
+                <option value="true">Yes (HTML / JS)</option>
+                <option value="false">No (Code view only)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field" style="margin-bottom:10px;">
+            <label>Lesson Code</label>
+            <textarea id="lsCodeInp" rows="3" style="direction:ltr;text-align:left;font-family:Consolas,monospace;" placeholder="<p>Hello</p>"></textarea>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label>Unlock Quiz Question</label>
+              <input type="text" id="lsQuizQInp" placeholder="Question text" />
+            </div>
+            <div class="field">
+              <label>Correct Option</label>
+              <input type="text" id="lsOptOkInp" placeholder="Correct answer" />
+            </div>
+            <div class="field">
+              <label>Wrong Option</label>
+              <input type="text" id="lsOptNoInp" placeholder="Wrong answer" />
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <button type="button" class="btn-primary" id="addLessonBtn">Add lesson</button>
+            <span class="muted" id="lessonMsg"></span>
+          </div>
+
+          <hr style="border:none;border-top:1px solid var(--border);margin:16px 0;" />
+
+          <h3 style="margin:0 0 8px;">4. Export / Import JSON</h3>
+          <div class="toolbar">
+            <button type="button" class="btn-primary" id="exportJsonBtn">Export JSON</button>
+            <button type="button" id="importJsonBtn">Import JSON</button>
+            <button type="button" id="resetDefaultDataBtn">Restore defaults</button>
+          </div>
+          <textarea id="jsonBox" rows="4" style="direction:ltr;text-align:left;font-family:Consolas,monospace;"></textarea>
+          <p id="jsonMsg" class="muted" style="margin:6px 0 0;"></p>
+        </div>
+      </section>
+    </main>
+  </div>
 
   <script>
-    const defaults=[
-      {id:1,name:"قميص قطني كلاسيكي",price:480,category:"ملابس",image:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=85",description:"قميص قطني مريح",badge:"جديد"},
-      {id:2,name:"ساعة جلد أنيقة",price:1250,category:"إكسسوارات",image:"https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=700&q=85",description:"ساعة بتصميم عصري",badge:"الأكثر طلبًا"},
-      {id:3,name:"حذاء رياضي أبيض",price:890,category:"أحذية",image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=85",description:"حذاء خفيف ومريح",badge:"خصم"},
-      {id:4,name:"حامل نباتات خشبي",price:320,category:"منزل",image:"https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=700&q=85",description:"إكسسوار منزلي طبيعي",badge:"جديد"},
-      {id:5,name:"جاكيت واسع",price:1100,category:"ملابس",image:"https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=700&q=85",description:"جاكيت عملي عصري",badge:""},
-      {id:6,name:"نظارة شمسية",price:390,category:"إكسسوارات",image:"https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=700&q=85",description:"عدسات للحماية من الشمس",badge:""},
-      {id:7,name:"حذاء كاجوال",price:760,category:"أحذية",image:"https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=700&q=85",description:"تصميم يومي مريح",badge:""},
-      {id:8,name:"مصباح طاولة",price:540,category:"منزل",image:"https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=700&q=85",description:"إضاءة دافئة بسيطة",badge:"جديد"}
+    const DEFAULT_CONFIG = {
+      siteName: "CodeSpace",
+      subLine: "Learn by making",
+      badgeText: "</>"
+    };
+
+    const DEFAULT_STAGES = [
+      { id: 1, titleEn: "01 • Core Foundations", titleAr: "المرحلة 1 • الأساسيات" },
+      { id: 2, titleEn: "02 • Logic & Interactivity", titleAr: "المرحلة 2 • المنطق والتفاعل" },
+      { id: 3, titleEn: "03 • Structures & Functions", titleAr: "المرحلة 3 • الهياكل والدوال" }
     ];
-    let products=JSON.parse(localStorage.getItem("joker-products"))||defaults;
-    let cart=JSON.parse(localStorage.getItem("joker-cart"))||[];let activeCategory="الكل";
-    let wishlist=JSON.parse(localStorage.getItem("joker-wishlist"))||[];
-    let ratings=JSON.parse(localStorage.getItem("joker-ratings"))||{};
-    let chatMessages=JSON.parse(localStorage.getItem("joker-chat"))||[{from:"admin",text:"مرحبًا! كيف يمكنني مساعدتك؟"}];
-    let compareIds=JSON.parse(localStorage.getItem("joker-compare"))||[];
-    let recentlyViewed=JSON.parse(localStorage.getItem("joker-recent"))||[];
-    let priceFilter="all";
-    let couponDiscount=0;
-    let orders=JSON.parse(localStorage.getItem("joker-orders"))||[];
-    const formatPrice=value=>`${Number(value).toLocaleString("ar-EG")} ج.م`;
-    function saveProducts(){localStorage.setItem("joker-products",JSON.stringify(products))}function saveCart(){localStorage.setItem("joker-cart",JSON.stringify(cart))}
-    function renderFilters(){const categories=["الكل",...new Set(products.map(p=>p.category)), ...(wishlist.length? ["المفضلة"]:[])];document.getElementById("filters").innerHTML=categories.map(c=>`<button class="filter ${c===activeCategory?"active":""}" data-category="${c}">${c}</button>`).join("");document.querySelectorAll(".filter").forEach(b=>b.onclick=()=>{activeCategory=b.dataset.category;renderFilters();renderProducts()})}
-    function productRating(id){const value=ratings[id];return value?Number(value.average.toFixed(1)):4.5}
-    function renderProducts(){const search=document.getElementById("searchInput").value.trim().toLowerCase();let visible=products.filter(p=>(activeCategory==="الكل"||p.category===activeCategory||(activeCategory==="المفضلة"&&wishlist.includes(p.id)))&&(!search||p.name.toLowerCase().includes(search)||p.category.toLowerCase().includes(search)));if(priceFilter==="under500")visible=visible.filter(p=>p.price<500);if(priceFilter==="500to1000")visible=visible.filter(p=>p.price>=500&&p.price<=1000);if(priceFilter==="over1000")visible=visible.filter(p=>p.price>1000);const sort=document.getElementById("sortSelect")?.value||"featured";if(sort==="low")visible.sort((a,b)=>a.price-b.price);if(sort==="high")visible.sort((a,b)=>b.price-a.price);if(sort==="name")visible.sort((a,b)=>a.name.localeCompare(b.name,"ar"));document.getElementById("products").innerHTML=visible.length?visible.map(p=>{const saved=wishlist.includes(p.id);const rating=productRating(p.id);const compared=compareIds.includes(p.id);return `<article class="product"><div class="product-image" onclick="openProduct(${p.id})"><img src="${p.image}" alt="${p.name}">${p.badge?`<span class="badge">${p.badge}</span>`:""}<button class="quick-view" onclick="event.stopPropagation();openProduct(${p.id})">عرض سريع</button></div><div class="product-info"><div class="product-category">${p.category}</div><h3 onclick="openProduct(${p.id})">${p.name}</h3><div class="rating">★★★★★ <span>${rating} تقييم</span></div><div class="product-bottom"><div class="price">${formatPrice(p.price)}</div><div class="product-actions"><button class="wishlist-btn ${saved?"active":""}" onclick="toggleWishlist(${p.id})" title="المفضلة"><i data-lucide="heart"></i></button><button class="wishlist-btn ${compared?"active":""}" onclick="toggleCompare(${p.id})" title="المقارنة"><i data-lucide="columns-3"></i></button><button class="add-btn" onclick="addToCart(${p.id})" title="أضف للسلة"><i data-lucide="plus"></i></button></div></div></div></article>`}).join(""):`<div class="empty full">لا توجد منتجات مطابقة للبحث</div>`;document.getElementById("wishlistCount").textContent=wishlist.length;lucide.createIcons()}
-    function toggleWishlist(id){wishlist=wishlist.includes(id)?wishlist.filter(x=>x!==id):[...wishlist,id];localStorage.setItem("joker-wishlist",JSON.stringify(wishlist));renderFilters();renderProducts();showToast(wishlist.includes(id)?"تمت الإضافة للمفضلة":"تمت الإزالة من المفضلة")}
-    function addToCart(id){const item=cart.find(p=>p.id===id);item?item.qty++:cart.push({id,qty:1});saveCart();renderCart();showToast("تمت الإضافة إلى السلة")}
-    function renderCart(){document.getElementById("cartCount").textContent=cart.reduce((n,i)=>n+i.qty,0);const box=document.getElementById("cartItems");if(!cart.length){box.innerHTML='<div class="empty">سلتك فارغة حاليًا</div>';document.getElementById("cartTotal").textContent=formatPrice(0);return}let total=0;box.innerHTML=cart.map(item=>{const p=products.find(x=>x.id===item.id);if(!p)return "";total+=p.price*item.qty;return `<div class="cart-item"><img src="${p.image}" alt="${p.name}"><div><div class="cart-item-name">${p.name}</div><div class="cart-item-price">${formatPrice(p.price)}</div></div><div class="qty"><button onclick="changeQty(${item.id},-1)">−</button><span>${item.qty}</span><button onclick="changeQty(${item.id},1)">+</button></div></div>`}).join("");document.getElementById("cartTotal").textContent=formatPrice(total*(1-couponDiscount))}
-    function changeQty(id,delta){const item=cart.find(p=>p.id===id);if(!item)return;item.qty+=delta;if(item.qty<=0)cart=cart.filter(p=>p.id!==id);saveCart();renderCart()}
-    function toggleCompare(id){compareIds=compareIds.includes(id)?compareIds.filter(x=>x!==id):compareIds.length<3?[...compareIds,id]:compareIds;localStorage.setItem("joker-compare",JSON.stringify(compareIds));renderCompare();renderProducts();showToast(compareIds.includes(id)?"تمت الإضافة للمقارنة":"تمت الإزالة من المقارنة")}
-    function renderCompare(){const bar=document.getElementById("compareBar");document.getElementById("compareCount").textContent=`${compareIds.length} منتجات للمقارنة`;document.getElementById("compareItems").innerHTML=compareIds.map(id=>{const p=products.find(x=>x.id===id);return p?`<img class="compare-item" src="${p.image}" alt="${p.name}">`:""}).join("");bar.classList.toggle("open",compareIds.length>0)}
-    document.getElementById("clearCompare").onclick=()=>{compareIds=[];localStorage.setItem("joker-compare","[]");renderCompare();renderProducts()};
-    document.getElementById("compareBtn").onclick=()=>document.getElementById("compareBar").classList.toggle("open");
-    function showToast(text){const t=document.getElementById("toast");t.textContent=text;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1800)}
-    document.getElementById("searchInput").addEventListener("input",renderProducts);
-    document.getElementById("sortSelect").onchange=renderProducts;
-    document.querySelectorAll(".chip").forEach(chip=>chip.onclick=()=>{document.querySelectorAll(".chip").forEach(c=>c.classList.remove("active"));chip.classList.add("active");priceFilter=chip.dataset.price;renderProducts()});
-    document.getElementById("wishlistBtn").onclick=()=>{activeCategory="المفضلة";renderFilters();renderProducts();document.querySelector(".toolbar").scrollIntoView({behavior:"smooth"})};
-    const cartBackdrop=document.getElementById("cartBackdrop");document.getElementById("cartBtn").onclick=()=>{productBackdrop.classList.remove("open");adminBackdrop.classList.remove("open");cartBackdrop.classList.add("open")};document.getElementById("closeCart").onclick=()=>cartBackdrop.classList.remove("open");cartBackdrop.onclick=e=>{if(e.target===cartBackdrop)cartBackdrop.classList.remove("open")};
-    document.getElementById("checkoutBtn").onclick=()=>{if(!cart.length)return showToast("السلة فارغة");let message="مرحبًا، أريد إتمام طلب من جوكر ستور:\n";let total=0;cart.forEach(item=>{const p=products.find(x=>x.id===item.id);if(p){message+=`- ${p.name} × ${item.qty} = ${formatPrice(p.price*item.qty)}\n`;total+=p.price*item.qty}});message+=`الإجمالي: ${formatPrice(total)}\n`;window.open(`https://wa.me/?text=${encodeURIComponent(message)}`,"_blank")};
-    const productBackdrop=document.getElementById("productBackdrop");document.getElementById("closeProduct").onclick=()=>productBackdrop.classList.remove("open");productBackdrop.onclick=e=>{if(e.target===productBackdrop)productBackdrop.classList.remove("open")};
-    function openProduct(id){const p=products.find(x=>x.id===id);if(!p)return;const rating=productRating(id);recentlyViewed=[id,...recentlyViewed.filter(x=>x!==id)].slice(0,6);localStorage.setItem("joker-recent",JSON.stringify(recentlyViewed));renderRecent();document.getElementById("productModalContent").innerHTML=`<div class="product-modal-grid"><img src="${p.image}" alt="${p.name}"><div class="product-modal-info"><span class="stock">متوفر الآن</span><h2>${p.name}</h2><div class="rating">★★★★★ <span>${rating} تقييم</span></div><div class="price">${formatPrice(p.price)}</div><p>${p.description||"منتج مختار بعناية من جوكر ستور."}</p><div class="stars" aria-label="قيم المنتج">${[1,2,3,4,5].map(n=>`<button onclick="rateProduct(${p.id},${n})" title="${n} نجوم">★</button>`).join("")}</div><div class="order-track"><span class="done"></span><span></span><span></span></div><button class="primary-btn" onclick="addToCart(${p.id});document.getElementById('productBackdrop').classList.remove('open')">أضف للسلة</button></div></div>`;cartBackdrop.classList.remove("open");adminBackdrop.classList.remove("open");accountBackdrop.classList.remove("open");checkoutBackdrop.classList.remove("open");productBackdrop.classList.add("open")}
-    function renderRecent(){const box=document.getElementById("recentlyViewed");box.innerHTML=recentlyViewed.map(id=>{const p=products.find(x=>x.id===id);return p?`<button class="recent-card" onclick="openProduct(${p.id})"><img src="${p.image}" alt="${p.name}"><strong>${p.name}</strong></button>`:""}).join("")}
-    function rateProduct(id,rating){const previous=ratings[id]||{average:rating,count:0};const count=previous.count+1;ratings[id]={average:((previous.average*previous.count)+rating)/count,count};localStorage.setItem("joker-ratings",JSON.stringify(ratings));openProduct(id);renderProducts();showToast(`شكرًا! قيمت المنتج بـ ${rating} نجوم`)}
-    const adminBackdrop=document.getElementById("adminBackdrop");document.getElementById("adminBtn").onclick=()=>{cartBackdrop.classList.remove("open");productBackdrop.classList.remove("open");adminBackdrop.classList.add("open")};document.getElementById("closeAdmin").onclick=()=>adminBackdrop.classList.remove("open");adminBackdrop.onclick=e=>{if(e.target===adminBackdrop)adminBackdrop.classList.remove("open")};
-    document.getElementById("loginForm").onsubmit=e=>{e.preventDefault();if(document.getElementById("passwordInput").value==="2468"){document.getElementById("loginForm").style.display="none";document.getElementById("adminLayout").classList.add("active");document.getElementById("adminTitle").textContent="لوحة الإدارة";document.getElementById("announcementInput").value=localStorage.getItem("joker-announcement")||"";renderAdminList()}else document.getElementById("loginError").textContent="كلمة المرور غير صحيحة"};
-    function renderAdminList(){document.getElementById("adminList").innerHTML=products.map(p=>`<div class="admin-row"><img src="${p.image}" alt=""><div><strong>${p.name}</strong><br><small>${p.category}</small></div><strong>${formatPrice(p.price)}</strong><div class="row-actions"><button onclick="editProduct(${p.id})" title="تعديل"><i data-lucide="pencil"></i></button><button onclick="deleteProduct(${p.id})" title="حذف"><i data-lucide="trash-2"></i></button></div></div>`).join("");lucide.createIcons()}
-    document.getElementById("announcementInput").oninput=e=>{const v=e.target.value.trim();localStorage.setItem("joker-announcement",v);document.getElementById("announcement").textContent=v||"شحن مجاني للطلبات فوق 500 ج.م"};
-    document.getElementById("saveProduct").onclick=()=>{const name=document.getElementById("productName").value.trim(),price=Number(document.getElementById("productPrice").value),category=document.getElementById("productCategory").value,image=document.getElementById("productImage").value.trim(),description=document.getElementById("productDescription").value.trim(),editingId=Number(document.getElementById("editingId").value);if(!name||!price||!image)return showToast("أكمل اسم المنتج والسعر والصورة");if(editingId){const p=products.find(x=>x.id===editingId);Object.assign(p,{name,price,category,image,description})}else products.unshift({id:Date.now(),name,price,category,image,description,badge:"جديد"});saveProducts();clearProductForm();renderFilters();renderProducts();renderAdminList();renderCart();showToast("تم حفظ المنتج")};
-    function clearProductForm(){["productName","productPrice","productImage","productDescription","editingId"].forEach(id=>document.getElementById(id).value="")};
-    function editProduct(id){const p=products.find(x=>x.id===id);document.getElementById("editingId").value=p.id;document.getElementById("productName").value=p.name;document.getElementById("productPrice").value=p.price;document.getElementById("productCategory").value=p.category;document.getElementById("productImage").value=p.image;document.getElementById("productDescription").value=p.description||"";document.querySelector(".form-grid").scrollIntoView({behavior:"smooth"})}
-    function deleteProduct(id){if(!confirm("هل تريد حذف هذا المنتج؟"))return;products=products.filter(p=>p.id!==id);cart=cart.filter(i=>i.id!==id);saveProducts();saveCart();renderFilters();renderProducts();renderAdminList();renderCart();showToast("تم حذف المنتج")}
-    document.getElementById("cancelEdit").onclick=clearProductForm;
-    const chatPanel=document.getElementById("chatPanel");document.getElementById("chatLauncher").onclick=()=>chatPanel.classList.toggle("open");document.getElementById("closeChat").onclick=()=>chatPanel.classList.remove("open");
-    function renderChat(){const box=document.getElementById("chatMessages");box.innerHTML=chatMessages.map(m=>`<div class="message ${m.from==='admin'?"admin":"user"}">${m.text}</div>`).join("");box.scrollTop=box.scrollHeight;const log=document.getElementById("adminChatLog");if(log)log.innerHTML=chatMessages.map(m=>`<div>${m.from==='admin'?"أنت: ":"العميل: "}${m.text}</div>`).join("")}
-    document.getElementById("chatForm").onsubmit=e=>{e.preventDefault();const input=document.getElementById("chatInput");const text=input.value.trim();if(!text)return;chatMessages.push({from:"user",text});input.value="";localStorage.setItem("joker-chat",JSON.stringify(chatMessages));renderChat();setTimeout(()=>{chatMessages.push({from:"admin",text:"تم استلام رسالتك، وسنرد عليك قريبًا."});localStorage.setItem("joker-chat",JSON.stringify(chatMessages));renderChat()},700)};
-    document.getElementById("sendAdminChat").onclick=()=>{const input=document.getElementById("adminChatInput");const text=input.value.trim();if(!text)return;chatMessages.push({from:"admin",text});input.value="";localStorage.setItem("joker-chat",JSON.stringify(chatMessages));renderChat();showToast("تم إرسال الرد")};
-    document.getElementById("startShopping").onclick=()=>document.getElementById("welcome").classList.add("hidden");
-    document.getElementById("themeBtn").onclick=()=>{document.body.classList.toggle("dark");localStorage.setItem("joker-theme",document.body.classList.contains("dark")?"dark":"light")};
-    if(localStorage.getItem("joker-theme")==="dark")document.body.classList.add("dark");
-    document.getElementById("whatsappNumberInput").value=localStorage.getItem("joker-whatsapp")||"";
-    document.getElementById("whatsappNumberInput").oninput=e=>localStorage.setItem("joker-whatsapp",e.target.value.replace(/[^0-9]/g,""));
-    document.getElementById("enableNotifications").onclick=async()=>{if(!("Notification" in window))return showToast("الإشعارات غير مدعومة في هذا المتصفح");const permission=await Notification.requestPermission();showToast(permission==="granted"?"تم تفعيل إشعارات الطلبات":"لم يتم تفعيل الإشعارات")};
-    function renderAdminOrders(){const box=document.getElementById("adminOrders");if(!box)return;if(!orders.length){box.innerHTML='<small>لا توجد طلبات بعد</small>';return}box.innerHTML=orders.map(order=>`<div style="border-bottom:1px solid var(--line);padding:8px 0"><strong>${order.orderId}</strong> - ${order.status}<br><small>${order.name} | ${order.phone} | ${order.total}</small></div>`).join("")}
-    function notifyOrder(order){if("Notification" in window&&Notification.permission==="granted"){new Notification("طلب جديد في جوكر ستور",{body:`${order.orderId} - ${order.name} - ${order.total}`,tag:order.orderId,icon:"./icon.svg"})}}
-    document.getElementById("backTop").onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
-    document.getElementById("notificationsBtn").onclick=()=>showToast("لا توجد إشعارات جديدة حالياً");
-    let seconds=42*60+59;setInterval(()=>{seconds=Math.max(0,seconds-1);document.getElementById("hours").textContent=String(Math.floor(seconds/3600)).padStart(2,"0");document.getElementById("minutes").textContent=String(Math.floor(seconds%3600/60)).padStart(2,"0");document.getElementById("seconds").textContent=String(seconds%60).padStart(2,"0")},1000);
-    if(sessionStorage.getItem("joker-welcome")!=="shown")setTimeout(()=>{},0);else document.getElementById("welcome").classList.add("hidden");
-    document.getElementById("startShopping").addEventListener("click",()=>sessionStorage.setItem("joker-welcome","shown"));
-    const savedAnnouncement=localStorage.getItem("joker-announcement");if(savedAnnouncement)document.getElementById("announcement").textContent=savedAnnouncement;
-    const accountBackdrop=document.getElementById("accountBackdrop");document.getElementById("accountBtn").onclick=()=>{cartBackdrop.classList.remove("open");productBackdrop.classList.remove("open");adminBackdrop.classList.remove("open");accountBackdrop.classList.add("open")};document.getElementById("closeAccount").onclick=()=>accountBackdrop.classList.remove("open");accountBackdrop.onclick=e=>{if(e.target===accountBackdrop)accountBackdrop.classList.remove("open")};
-    const savedAccount=JSON.parse(localStorage.getItem("joker-account")||"{}");["accountName","accountPhone","accountEmail"].forEach(id=>{if(savedAccount[id])document.getElementById(id).value=savedAccount[id]});
-    document.getElementById("saveAccount").onclick=()=>{const account={accountName:document.getElementById("accountName").value.trim(),accountPhone:document.getElementById("accountPhone").value.trim(),accountEmail:document.getElementById("accountEmail").value.trim()};if(!account.accountName||!account.accountPhone)return showToast("أكمل الاسم ورقم الهاتف");localStorage.setItem("joker-account",JSON.stringify(account));accountBackdrop.classList.remove("open");showToast("تم حفظ بيانات حسابك")};
-    const checkoutBackdrop=document.getElementById("checkoutBackdrop");document.getElementById("closeCheckout").onclick=()=>checkoutBackdrop.classList.remove("open");checkoutBackdrop.onclick=e=>{if(e.target===checkoutBackdrop)checkoutBackdrop.classList.remove("open")};
-    document.getElementById("applyCoupon").onclick=()=>{if(document.getElementById("couponInput").value.trim().toUpperCase()==="JOKER10"){couponDiscount=.1;renderCart();showToast("تم تطبيق خصم 10%")}else{couponDiscount=0;renderCart();showToast("كود الخصم غير صالح")}};
-    document.getElementById("checkoutBtn").onclick=()=>{if(!cart.length)return showToast("السلة فارغة");cartBackdrop.classList.remove("open");const account=JSON.parse(localStorage.getItem("joker-account")||"{}");document.getElementById("checkoutName").value=account.accountName||"";document.getElementById("checkoutPhone").value=account.accountPhone||"";renderCheckout();checkoutBackdrop.classList.add("open")};
-    function renderCheckout(){let subtotal=0;const items=cart.map(item=>{const p=products.find(x=>x.id===item.id);if(!p)return "";subtotal+=p.price*item.qty;return `<div><strong>${p.name}</strong> × ${item.qty}</div>`}).join("");document.getElementById("checkoutItems").innerHTML=items;document.getElementById("checkoutTotal").textContent=formatPrice(subtotal*(1-couponDiscount)+30)}
-    document.getElementById("placeOrder").onclick=()=>{const name=document.getElementById("checkoutName").value.trim(),phone=document.getElementById("checkoutPhone").value.trim(),address=document.getElementById("checkoutAddress").value.trim();if(!name||!phone||!address)return showToast("أكمل بيانات التوصيل");const orderId="JK"+Date.now().toString().slice(-7);const payment=document.querySelector("input[name='payment']:checked")?.value||"الدفع عند الاستلام";const order={orderId,name,phone,address,city:document.getElementById("checkoutCity").value.trim(),payment,total:document.getElementById("checkoutTotal").textContent,status:"جديد",items:cart.map(item=>{const p=products.find(x=>x.id===item.id);return p?{name:p.name,qty:item.qty,price:p.price}:null}).filter(Boolean),createdAt:new Date().toISOString()};orders.unshift(order);localStorage.setItem("joker-orders",JSON.stringify(orders));localStorage.setItem("joker-last-order",JSON.stringify(order));renderAdminOrders();notifyOrder(order);const whatsappNumber=localStorage.getItem("joker-whatsapp")||"";let message=`طلب جديد ${orderId}\nالاسم: ${name}\nالهاتف: ${phone}\nالعنوان: ${address}\nطريقة الدفع: ${payment}\nالإجمالي: ${order.total}`;checkoutBackdrop.classList.remove("open");cart=[];saveCart();renderCart();if(whatsappNumber)window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`,"_blank");showToast(`تم تأكيد الطلب ${orderId}`)};
-    renderFilters();renderProducts();renderCart();renderChat();renderCompare();renderRecent();renderAdminOrders();lucide.createIcons();
-    if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
+
+    /* 5 دروس لكل لغة (5 HTML + 5 JS + 5 CPP = 15 درساً) */
+    const DEFAULT_LESSONS = [
+      {
+        id: "s1-l1", stage: 1, order: 1, lang: "HTML", badge: "WEB BASICS", icon: "<>",
+        titleEn: "Headings & Paragraphs", titleAr: "العناوين والفقرات في HTML",
+        descEn: "Structure clean headings and readable text blocks.", descAr: "إنشاء عناوين وفقرات نصية واضحة.",
+        meta: "5 min • Beginner", code: "<h3>CodeSpace</h3>\n<p>First HTML paragraph.</p>", runnable: true,
+        quiz: {
+          qEn: "Which HTML tag defines a paragraph?", qAr: "ما الوسم الخاص بالفقرة في HTML؟",
+          opts: [{ v: "p", tEn: "<p>", tAr: "<p>" }, { v: "img", tEn: "<img>", tAr: "<img>" }], ans: "p"
+        }
+      },
+      {
+        id: "s1-l2", stage: 1, order: 2, lang: "JS", badge: "CORE SKILLS", icon: "JS",
+        titleEn: "Variables & Text Output", titleAr: "المتغيرات وعرض النصوص في JS",
+        descEn: "Store values in variables and render text on screen.", descAr: "تخزين قيمة داخل متغير وعرضها.",
+        meta: "6 min • Beginner", code: "<p id=\"out\"></p>\n<button onclick=\"const msg='Hello JS';document.getElementById('out').textContent=msg\">Run</button>", runnable: true,
+        quiz: {
+          qEn: "Which keyword declares a constant variable?", qAr: "أي كلمة تعرّف متغيراً ثابتاً في JS؟",
+          opts: [{ v: "const", tEn: "const", tAr: "const" }, { v: "cout", tEn: "cout", tAr: "cout" }], ans: "const"
+        }
+      },
+      {
+        id: "s1-l3", stage: 1, order: 3, lang: "CPP", badge: "CORE SKILLS", icon: "01",
+        titleEn: "C++ Output & main()", titleAr: "الطباعة ودالة main في C++",
+        descEn: "Write a minimal C++ program and print output.", descAr: "كتابة برنامج C++ أساسي وطباعة نص.",
+        meta: "7 min • Beginner", code: "#include <iostream>\nusing namespace std;\n\nint main() {\n  cout << \"Hello C++\" << endl;\n  return 0;\n}", runnable: false,
+        quiz: {
+          qEn: "Which stream prints to console in C++?", qAr: "أي أداة تطبع في C++؟",
+          opts: [{ v: "cout", tEn: "cout", tAr: "cout" }, { v: "querySelector", tEn: "querySelector", tAr: "querySelector" }], ans: "cout"
+        }
+      },
+      {
+        id: "s1-l4", stage: 1, order: 4, lang: "HTML", badge: "PRACTICE", icon: "<a>",
+        titleEn: "Links & Bullet Lists", titleAr: "الروابط والقوائم في HTML",
+        descEn: "Group items in lists and add interactive links.", descAr: "تنظيم العناصر في قوائم وروابط.",
+        meta: "6 min • Beginner", code: "<ul>\n  <li><a href=\"#\" onclick=\"alert('Clicked');return false;\">Link item</a></li>\n  <li>Second item</li>\n</ul>", runnable: true,
+        quiz: {
+          qEn: "Which tag creates a hyperlink?", qAr: "أي وسم ينشئ رابطاً في HTML؟",
+          opts: [{ v: "a", tEn: "<a>", tAr: "<a>" }, { v: "br", tEn: "<br>", tAr: "<br>" }], ans: "a"
+        }
+      },
+      {
+        id: "s1-l5", stage: 1, order: 5, lang: "JS", badge: "PRACTICE", icon: "+-",
+        titleEn: "Arithmetic in JavaScript", titleAr: "العمليات الحسابية في JS",
+        descEn: "Calculate values dynamically from user inputs.", descAr: "حساب القيم تلقائياً من المدخلات.",
+        meta: "6 min • Beginner", code: "<input id=\"a\" type=\"number\" value=\"4\" style=\"width:70px;\" /> +\n<input id=\"b\" type=\"number\" value=\"5\" style=\"width:70px;\" />\n<button onclick=\"document.getElementById('sum').textContent=Number(document.getElementById('a').value)+Number(document.getElementById('b').value)\">=</button>\n<strong id=\"sum\">9</strong>", runnable: true,
+        quiz: {
+          qEn: "Which operator multiplies numbers in JS?", qAr: "ما رمز الضرب في JavaScript؟",
+          opts: [{ v: "mul", tEn: "*", tAr: "*" }, { v: "mod", tEn: "%", tAr: "%" }], ans: "mul"
+        }
+      },
+      {
+        id: "s2-l1", stage: 2, order: 1, lang: "CPP", badge: "CORE SKILLS", icon: ">>",
+        titleEn: "Input with cin in C++", titleAr: "قراءة المدخلات cin في C++",
+        descEn: "Read numeric input and compute a result.", descAr: "استقبال قيمة رقمية وحساب نتيجة.",
+        meta: "7 min • Beginner", code: "#include <iostream>\nusing namespace std;\n\nint main() {\n  int n = 0;\n  cin >> n;\n  cout << n * 2 << endl;\n  return 0;\n}", runnable: false,
+        quiz: {
+          qEn: "Which stream reads input in C++?", qAr: "ما أداة القراءة في C++؟",
+          opts: [{ v: "cin", tEn: "cin", tAr: "cin" }, { v: "innerText", tEn: "innerText", tAr: "innerText" }], ans: "cin"
+        }
+      },
+      {
+        id: "s2-l2", stage: 2, order: 2, lang: "HTML", badge: "MINI PROJECT", icon: "[ ]",
+        titleEn: "Forms & Action Buttons", titleAr: "النماذج والأزرار في HTML",
+        descEn: "Capture input text and trigger an action.", descAr: "التقاط نص الإدخال عند ضغط الزر.",
+        meta: "6 min • Beginner", code: "<input id=\"uName\" placeholder=\"Your name\" />\n<button onclick=\"document.getElementById('greet').textContent='Hi ' + (document.getElementById('uName').value || 'Maker')\">Greet</button>\n<p id=\"greet\"></p>", runnable: true,
+        quiz: {
+          qEn: "Which tag creates a button?", qAr: "أي وسم ينشئ زراً؟",
+          opts: [{ v: "btn", tEn: "<button>", tAr: "<button>" }, { v: "hr", tEn: "<hr>", tAr: "<hr>" }], ans: "btn"
+        }
+      },
+      {
+        id: "s2-l3", stage: 2, order: 3, lang: "JS", badge: "CORE SKILLS", icon: "?",
+        titleEn: "Conditions (if / else)", titleAr: "الجمل الشرطية if / else في JS",
+        descEn: "Branch logic based on numeric or text checks.", descAr: "تحديد النتيجة بناءً على شرط.",
+        meta: "7 min • Beginner", code: "<input id=\"score\" type=\"number\" value=\"70\" />\n<button onclick=\"const s=Number(document.getElementById('score').value);document.getElementById('st').textContent=s>=50?'Pass':'Retry'\">Check</button>\n<p id=\"st\"></p>", runnable: true,
+        quiz: {
+          qEn: "What does if/else do?", qAr: "ما وظيفة if / else؟",
+          opts: [{ v: "branch", tEn: "Runs code when a condition matches", tAr: "تنفيذ كود حسب تحقق شرط" }, { v: "style", tEn: "Adds CSS borders", tAr: "إضافة حدود CSS" }], ans: "branch"
+        }
+      },
+      {
+        id: "s2-l4", stage: 2, order: 4, lang: "CPP", badge: "PRACTICE", icon: ">",
+        titleEn: "Comparisons in C++", titleAr: "المقارنات الشرطية في C++",
+        descEn: "Compare variables using relational operators.", descAr: "مقارنة القيم في C++.",
+        meta: "7 min • Beginner", code: "#include <iostream>\nusing namespace std;\n\nint main() {\n  int x = 15, y = 10;\n  if (x > y) cout << \"X is bigger\" << endl;\n  return 0;\n}", runnable: false,
+        quiz: {
+          qEn: "Which condition checks greater than?", qAr: "أي تعبير يختبر الأكبر من؟",
+          opts: [{ v: "gt", tEn: "x > y", tAr: "x > y" }, { v: "set", tEn: "x = y", tAr: "x = y" }], ans: "gt"
+        }
+      },
+      {
+        id: "s2-l5", stage: 2, order: 5, lang: "HTML", badge: "PRACTICE", icon: "TB",
+        titleEn: "Structured Data Tables", titleAr: "الجداول المنظمة في HTML",
+        descEn: "Present rows and columns cleanly.", descAr: "عرض البيانات في صفوف وأعمدة.",
+        meta: "6 min • Beginner", code: "<table border=\"1\" cellpadding=\"6\" style=\"border-collapse:collapse;\">\n  <tr><th>Topic</th><th>Type</th></tr>\n  <tr><td>HTML</td><td>Structure</td></tr>\n</table>", runnable: true,
+        quiz: {
+          qEn: "Which tag creates a table row?", qAr: "أي وسم ينشئ صف جدول؟",
+          opts: [{ v: "tr", tEn: "<tr>", tAr: "<tr>" }, { v: "li", tEn: "<li>", tAr: "<li>" }], ans: "tr"
+        }
+      },
+      {
+        id: "s3-l1", stage: 3, order: 1, lang: "JS", badge: "PRACTICE", icon: "[]",
+        titleEn: "Arrays & Rendering Lists", titleAr: "المصفوفات وعرض العناصر في JS",
+        descEn: "Map array items into visible list elements.", descAr: "تحويل عناصر مصفوفة إلى قائمة.",
+        meta: "8 min • Next step", code: "<button onclick=\"const items=['HTML','JS','C++'];document.getElementById('listOut').innerHTML=items.map(i=>'<li>'+i+'</li>').join('')\">Render</button>\n<ul id=\"listOut\"></ul>", runnable: true,
+        quiz: {
+          qEn: "How is an array literal written?", qAr: "كيف تُكتب المصفوفة في JS؟",
+          opts: [{ v: "arr", tEn: "[a, b, c]", tAr: "[a, b, c]" }, { v: "fn", tEn: "function()", tAr: "function()" }], ans: "arr"
+        }
+      },
+      {
+        id: "s3-l2", stage: 3, order: 2, lang: "CPP", badge: "CORE SKILLS", icon: "LP",
+        titleEn: "For Loops in C++", titleAr: "الحلقات التكرارية for في C++",
+        descEn: "Repeat statements a fixed number of times.", descAr: "تكرار العمليات لعدد محدد من المرات.",
+        meta: "8 min • Next step", code: "#include <iostream>\nusing namespace std;\n\nint main() {\n  for (int i = 1; i <= 5; i++) {\n    cout << i << \" \";\n  }\n  return 0;\n}", runnable: false,
+        quiz: {
+          qEn: "Why use a for loop?", qAr: "لماذا نستخدم حلقة for؟",
+          opts: [{ v: "loop", tEn: "Repeat steps a known number of times", tAr: "تكرار خطوات لعدد محدد من المرات" }, { v: "import", tEn: "Import images", tAr: "استيراد الصور" }], ans: "loop"
+        }
+      },
+      {
+        id: "s3-l3", stage: 3, order: 3, lang: "HTML", badge: "PORTFOLIO", icon: "UI",
+        titleEn: "Card Layout Blocks", titleAr: "بطاقات المحتوى في HTML",
+        descEn: "Build clean boxed cards with spacing.", descAr: "بناء بطاقات منظمة بهوامش ومسافات.",
+        meta: "7 min • Next step", code: "<div style=\"padding:14px;border:1px solid #334155;border-radius:10px;\">\n  <strong>Project Card</strong>\n  <p>Clean summary block.</p>\n</div>", runnable: true,
+        quiz: {
+          qEn: "Which style property sets inner padding?", qAr: "ما خاصية المسافة الداخلية؟",
+          opts: [{ v: "pad", tEn: "padding", tAr: "padding" }, { v: "href", tEn: "href", tAr: "href" }], ans: "pad"
+        }
+      },
+      {
+        id: "s3-l4", stage: 3, order: 4, lang: "JS", badge: "NEXT STEP", icon: "fn",
+        titleEn: "Functions & Return Values", titleAr: "الدوال وإرجاع القيم في JS",
+        descEn: "Encapsulate logic inside reusable functions.", descAr: "تنظيم المنطق داخل دوال قابلة لإعادة الاستخدام.",
+        meta: "8 min • Next step", code: "<button onclick=\"function calcSq(n){return n*n;}document.getElementById('sqOut').textContent='Square = '+calcSq(6)\">Square 6</button>\n<p id=\"sqOut\"></p>", runnable: true,
+        quiz: {
+          qEn: "What does return do inside a function?", qAr: "ماذا تفعل return داخل الدالة؟",
+          opts: [{ v: "ret", tEn: "Sends a result back to the caller", tAr: "إرجاع نتيجة إلى مكان الاستدعاء" }, { v: "reload", tEn: "Refreshes the browser tab", tAr: "تحديث التبويب" }], ans: "ret"
+        }
+      },
+      {
+        id: "s3-l5", stage: 3, order: 5, lang: "CPP", badge: "NEXT STEP", icon: "[]",
+        titleEn: "Arrays in C++", titleAr: "المصفوفات في C++",
+        descEn: "Store and print indexed values in C++.", descAr: "تخزين عناصر مفهرسة وطباعتها في C++.",
+        meta: "8 min • Next step", code: "#include <iostream>\nusing namespace std;\n\nint main() {\n  int arr[3] = {5, 10, 15};\n  for (int i = 0; i < 3; i++) {\n    cout << arr[i] << \" \";\n  }\n  return 0;\n}", runnable: false,
+        quiz: {
+          qEn: "What is the first index of a C++ array?", qAr: "ما فهرس أول عنصر في مصفوفة C++؟",
+          opts: [{ v: "zero", tEn: "0", tAr: "0" }, { v: "ten", tEn: "10", tAr: "10" }], ans: "zero"
+        }
+      }
+    ];
+
+    const KEYS = {
+      users: "cs_ui_users_v1",
+      session: "cs_ui_session_v1",
+      guest: "cs_ui_guest_v1",
+      lang: "cs_ui_lang_v1",
+      data: "cs_ui_data_v1"
+    };
+
+    function readJson(key, fb) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fb;
+      } catch (e) {
+        return fb;
+      }
+    }
+
+    function writeJson(key, val) {
+      localStorage.setItem(key, JSON.stringify(val));
+    }
+
+    function cloneObj(o) {
+      return JSON.parse(JSON.stringify(o));
+    }
+
+    function loadAppData() {
+      const saved = readJson(KEYS.data, null);
+      if (saved && Array.isArray(saved.stages) && Array.isArray(saved.lessons)) {
+        return {
+          config: Object.assign({}, DEFAULT_CONFIG, saved.config || {}),
+          stages: saved.stages,
+          lessons: saved.lessons
+        };
+      }
+      return {
+        config: cloneObj(DEFAULT_CONFIG),
+        stages: cloneObj(DEFAULT_STAGES),
+        lessons: cloneObj(DEFAULT_LESSONS)
+      };
+    }
+
+    let APP = loadAppData();
+    let lang = localStorage.getItem(KEYS.lang) || "en";
+    let activeStage = "ALL";
+    let expandedCodeId = null;
+    const quizNotes = {};
+
+    function saveAppData() {
+      writeJson(KEYS.data, APP);
+    }
+
+    function esc(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function getUser() {
+      const u = localStorage.getItem(KEYS.session);
+      if (!u) return null;
+      const users = readJson(KEYS.users, {});
+      return users[u] ? u : null;
+    }
+
+    function emptyProg() {
+      return { done: [], passed: [], quiz: null };
+    }
+
+    function getProg() {
+      const u = getUser();
+      if (u) {
+        const users = readJson(KEYS.users, {});
+        const p = users[u].progress || emptyProg();
+        return { done: p.done || [], passed: p.passed || [], quiz: p.quiz || null };
+      }
+      const g = readJson(KEYS.guest, emptyProg());
+      return { done: g.done || [], passed: g.passed || [], quiz: g.quiz || null };
+    }
+
+    function saveProg(p) {
+      const u = getUser();
+      if (u) {
+        const users = readJson(KEYS.users, {});
+        if (users[u]) {
+          users[u].progress = p;
+          writeJson(KEYS.users, users);
+        }
+      } else {
+        writeJson(KEYS.guest, p);
+      }
+    }
+
+    function orderedLessons(stageId) {
+      return APP.lessons
+        .filter(function (l) { return l.stage === stageId; })
+        .sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
+    }
+
+    function unlockedLesson(lesson, prog) {
+      const list = orderedLessons(lesson.stage);
+      const idx = list.findIndex(function (x) { return x.id === lesson.id; });
+      if (idx <= 0) return true;
+      return prog.passed.indexOf(list[idx - 1].id) !== -1;
+    }
+
+    function openPanel(panelId, label) {
+      document.querySelectorAll(".section-panel").forEach(function (sec) { sec.classList.remove("active"); });
+      document.getElementById(panelId).classList.add("active");
+      if (label) {
+        document.getElementById("pageHeadline").textContent = label;
+      }
+    }
+
+    document.querySelectorAll(".side-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        document.querySelectorAll(".side-btn").forEach(function (b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        const target = btn.getAttribute("data-panel");
+        const titleEl = btn.querySelector("span");
+        openPanel(target, titleEl ? titleEl.textContent : "");
+      });
+    });
+
+    document.getElementById("sidebarProfileBtn").addEventListener("click", function () {
+      document.getElementById("navAccount").click();
+    });
+
+    document.getElementById("quickAddBtn").addEventListener("click", function () {
+      document.getElementById("navBuilder").click();
+    });
+
+    function refreshFilters() {
+      const ar = lang === "ar";
+      const pills = document.getElementById("stagePills");
+      pills.innerHTML = [
+        "<button type=\"button\" class=\"pill " + (activeStage === "ALL" ? "active" : "") + "\" data-s=\"ALL\">" +
+          (ar ? "كل المراحل" : "All stages") +
+        "</button>"
+      ].concat(APP.stages.map(function (s) {
+        return "<button type=\"button\" class=\"pill " + (String(s.id) === activeStage ? "active" : "") + "\" data-s=\"" + s.id + "\">" +
+          esc(ar ? s.titleAr : s.titleEn) +
+        "</button>";
+      })).join("");
+
+      pills.querySelectorAll(".pill").forEach(function (p) {
+        p.addEventListener("click", function () {
+          activeStage = p.getAttribute("data-s");
+          refreshFilters();
+          renderLessons();
+        });
+      });
+
+      const lSel = document.getElementById("langSel");
+      const prevLang = lSel.value || "ALL";
+      const langs = [];
+      APP.lessons.forEach(function (l) {
+        if (langs.indexOf(l.lang) === -1) langs.push(l.lang);
+      });
+      lSel.innerHTML = "<option value=\"ALL\">" + (ar ? "كل اللغات" : "All languages") + "</option>" +
+        langs.map(function (x) { return "<option value=\"" + esc(x) + "\">" + esc(x) + "</option>"; }).join("");
+      lSel.value = langs.indexOf(prevLang) !== -1 ? prevLang : "ALL";
+
+      const qSel = document.getElementById("quizStageSel");
+      const prevQ = qSel.value || "ALL";
+      qSel.innerHTML = "<option value=\"ALL\">" + (ar ? "كل الدروس (" + APP.lessons.length + ")" : "All lessons (" + APP.lessons.length + ")") + "</option>" +
+        APP.stages.map(function (s) {
+          return "<option value=\"" + s.id + "\">" + esc(ar ? s.titleAr : s.titleEn) + "</option>";
+        }).join("");
+      qSel.value = prevQ;
+
+      const bSel = document.getElementById("lsStageSel");
+      bSel.innerHTML = APP.stages.map(function (s) {
+        return "<option value=\"" + s.id + "\">" + esc(ar ? s.titleAr : s.titleEn) + "</option>";
+      }).join("");
+    }
+
+    function applyText() {
+      const ar = lang === "ar";
+      document.documentElement.lang = ar ? "ar" : "en";
+      document.documentElement.dir = ar ? "rtl" : "ltr";
+
+      document.getElementById("sideBrandName").textContent = APP.config.siteName;
+      document.getElementById("sideBrandSub").textContent = APP.config.subLine;
+      document.getElementById("sideBadge").textContent = APP.config.badgeText;
+      document.getElementById("sideTotalCount").textContent = String(APP.lessons.length);
+
+      document.getElementById("langBtn").textContent = ar ? "English" : "عربي";
+      document.getElementById("resetBtn").textContent = ar ? "تصفير التقدم" : "Reset progress";
+      document.getElementById("quickAddBtn").textContent = ar ? "+ إضافة درس" : "+ Add lesson";
+      document.getElementById("pageSubline").textContent = ar
+        ? APP.lessons.length + " درساً تفاعلياً في HTML و JS و C++"
+        : APP.lessons.length + " interactive lessons across HTML, JS, and C++";
+
+      document.getElementById("searchInp").placeholder = ar ? "ابحث عن درس أو لغة..." : "Search lessons or language...";
+      document.getElementById("runCodeBtn").textContent = ar ? "تشغيل" : "Run code";
+      document.getElementById("copyCodeBtn").textContent = ar ? "نسخ" : "Copy";
+
+      document.getElementById("cfgNameInp").value = APP.config.siteName;
+      document.getElementById("cfgSubInp").value = APP.config.subLine;
+
+      refreshFilters();
+      refreshStats();
+      renderLessons();
+      renderChallengeQuiz();
+    }
+
+    document.getElementById("langBtn").addEventListener("click", function () {
+      lang = lang === "ar" ? "en" : "ar";
+      localStorage.setItem(KEYS.lang, lang);
+      applyText();
+    });
+
+    function refreshStats() {
+      const ar = lang === "ar";
+      const u = getUser();
+      const prog = getProg();
+      const total = APP.lessons.length;
+      const doneCount = prog.done.filter(function (id) {
+        return APP.lessons.some(function (l) { return l.id === id; });
+      }).length;
+      const pct = total ? Math.round((doneCount / total) * 100) : 0;
+      const guestLabel = ar ? "زائر" : "Guest";
+
+      document.getElementById("kpiUser").textContent = u || guestLabel;
+      document.getElementById("kpiDone").textContent = doneCount + " / " + total;
+      document.getElementById("kpiPct").textContent = pct + "%";
+      document.getElementById("progressBar").style.width = pct + "%";
+      document.getElementById("kpiQuiz").textContent = prog.quiz ? (prog.quiz.score + " / " + prog.quiz.total) : (ar ? "لم يُحل" : "Not taken");
+
+      document.getElementById("sideAvatar").textContent = (u || "M").charAt(0).toUpperCase();
+      document.getElementById("sideUserSub").textContent = (u || guestLabel) + " • Level " + Math.max(1, Math.floor(doneCount / 3) + 1);
+      document.getElementById("progDetails").textContent = ar
+        ? "الدروس المكتملة: " + doneCount + " من " + total + " (" + pct + "%) — الكويزات المجتازة: " + prog.passed.length
+        : "Completed: " + doneCount + " / " + total + " (" + pct + "%) — Passed lesson quizzes: " + prog.passed.length;
+
+      if (u) {
+        document.getElementById("authOutBox").style.display = "none";
+        document.getElementById("authInBox").style.display = "block";
+        document.getElementById("currentAccountLabel").textContent = u;
+        document.getElementById("currentAccountStats").textContent = doneCount + " / " + total + " lessons completed";
+      } else {
+        document.getElementById("authOutBox").style.display = "block";
+        document.getElementById("authInBox").style.display = "none";
+      }
+    }
+
+    function toggleCode(id) {
+      const prog = getProg();
+      const l = APP.lessons.find(function (x) { return x.id === id; });
+      if (!l || !unlockedLesson(l, prog)) return;
+      expandedCodeId = expandedCodeId === id ? null : id;
+      renderLessons();
+    }
+
+    function toggleDone(id) {
+      const prog = getProg();
+      const l = APP.lessons.find(function (x) { return x.id === id; });
+      if (!l || !unlockedLesson(l, prog)) return;
+      prog.done = prog.done.indexOf(id) !== -1
+        ? prog.done.filter(function (x) { return x !== id; })
+        : prog.done.concat(id);
+      saveProg(prog);
+      refreshStats();
+      renderLessons();
+    }
+
+    function runInLab(id) {
+      const prog = getProg();
+      const l = APP.lessons.find(function (x) { return x.id === id; });
+      if (!l || !l.runnable || !unlockedLesson(l, prog)) return;
+      document.getElementById("codeEditor").value = l.code;
+      renderPreview();
+      document.getElementById("navLab").click();
+    }
+
+    function checkLessonQuiz(id) {
+      const ar = lang === "ar";
+      const prog = getProg();
+      const l = APP.lessons.find(function (x) { return x.id === id; });
+      if (!l || !unlockedLesson(l, prog)) return;
+      const picked = document.querySelector('input[name="lq_' + id + '"]:checked');
+      if (!picked) {
+        quizNotes[id] = { ok: false, msg: ar ? "اختر إجابة أولاً." : "Pick an answer first." };
+        renderLessons();
+        return;
+      }
+      if (picked.value === l.quiz.ans) {
+        if (prog.passed.indexOf(id) === -1) prog.passed.push(id);
+        if (prog.done.indexOf(id) === -1) prog.done.push(id);
+        saveProg(prog);
+        refreshStats();
+        quizNotes[id] = { ok: true, msg: ar ? "صحيح! تم فتح الدرس التالي ✓" : "Correct! Next lesson unlocked ✓" };
+      } else {
+        quizNotes[id] = { ok: false, msg: ar ? "إجابة غير صحيحة." : "Try again." };
+      }
+      renderLessons();
+    }
+
+    function renderLessons() {
+      const ar = lang === "ar";
+      const q = document.getElementById("searchInp").value.trim().toLowerCase();
+      const lg = document.getElementById("langSel").value;
+      const prog = getProg();
+      const box = document.getElementById("stagesList");
+
+      const stages = APP.stages.filter(function (s) {
+        return activeStage === "ALL" || String(s.id) === activeStage;
+      });
+
+      const html = stages.map(function (st) {
+        const items = orderedLessons(st.id).filter(function (item) {
+          const okLang = lg === "ALL" || item.lang === lg;
+          const title = ar ? item.titleAr : item.titleEn;
+          const desc = ar ? item.descAr : item.descEn;
+          const okQ = title.toLowerCase().indexOf(q) !== -1 || desc.toLowerCase().indexOf(q) !== -1 || item.lang.toLowerCase().indexOf(q) !== -1;
+          return okLang && okQ;
+        });
+
+        if (!items.length) return "";
+
+        const cards = items.map(function (item, i) {
+          const isOpen = unlockedLesson(item, prog);
+          const isDone = prog.done.indexOf(item.id) !== -1;
+          const showCode = isOpen && expandedCodeId === item.id;
+          const note = quizNotes[item.id];
+          const title = ar ? item.titleAr : item.titleEn;
+          const desc = ar ? item.descAr : item.descEn;
+          const qText = ar ? item.quiz.qAr : item.quiz.qEn;
+
+          const opts = item.quiz.opts.map(function (o) {
+            return "<label class=\"opt-label\"><input type=\"radio\" name=\"lq_" + item.id + "\" value=\"" + esc(o.v) + "\" " + (!isOpen ? "disabled" : "") + " /><span>" + esc(ar ? o.tAr : o.tEn) + "</span></label>";
+          }).join("");
+
+          return (
+            "<article class=\"course-card " + (isDone ? "done" : "") + " " + (!isOpen ? "locked" : "") + "\">" +
+              "<div>" +
+                "<div class=\"card-top-row\">" +
+                  "<div style=\"display:flex;align-items:center;gap:8px;\">" +
+                    "<div class=\"icon-box\">" + esc(item.icon || item.lang) + "</div>" +
+                    "<span class=\"tag-chip\">" + esc(item.lang) + " • #" + (item.order || (i + 1)) + "</span>" +
+                  "</div>" +
+                  "<span class=\"tag-chip\">" + esc(item.badge || "LESSON") + "</span>" +
+                "</div>" +
+                "<h3 class=\"card-title\">" + esc(title) + "</h3>" +
+                "<p class=\"card-desc\">" + esc(desc) + "</p>" +
+                (!isOpen ? "<p class=\"warn\" style=\"margin:0 0 8px;font-size:12px;\">" + (ar ? "مغلق — حل كويز الدرس السابق" : "Locked — pass previous quiz") + "</p>" : "") +
+                (showCode ? "<pre><code>" + esc(item.code) + "</code></pre>" : "") +
+                "<div class=\"quiz-box\">" +
+                  "<div style=\"font-size:12.5px;font-weight:700;\">" + esc(qText) + "</div>" +
+                  opts +
+                  "<div style=\"margin-top:8px;\">" +
+                    "<button type=\"button\" class=\"btn-primary\" style=\"padding:5px 10px;font-size:11.5px;\" " + (!isOpen ? "disabled" : "") + " onclick=\"checkLessonQuiz('" + item.id + "')\">" +
+                      (ar ? "تحقق وافتح التالي" : "Check & unlock") +
+                    "</button>" +
+                  "</div>" +
+                  (note ? "<div class=\"" + (note.ok ? "ok" : "err") + "\" style=\"font-size:12px;margin-top:5px;\">" + esc(note.msg) + "</div>" : "") +
+                "</div>" +
+              "</div>" +
+              "<div>" +
+                "<div class=\"toolbar\" style=\"margin-bottom:8px;\">" +
+                  "<button type=\"button\" " + (!isOpen ? "disabled" : "") + " onclick=\"toggleCode('" + item.id + "')\">" + (showCode ? (ar ? "إخفاء الكود" : "Hide code") : (ar ? "عرض الكود" : "View code")) + "</button>" +
+                  (item.runnable ? "<button type=\"button\" class=\"btn-primary\" " + (!isOpen ? "disabled" : "") + " onclick=\"runInLab('" + item.id + "')\">" + (ar ? "جرّب" : "Try") + "</button>" : "") +
+                  "<button type=\"button\" class=\"" + (isDone ? "btn-done" : "") + "\" " + (!isOpen ? "disabled" : "") + " onclick=\"toggleDone('" + item.id + "')\">" + (isDone ? (ar ? "مكتمل ✓" : "Done ✓") : (ar ? "إتمام" : "Complete")) + "</button>" +
+                "</div>" +
+                "<div class=\"card-meta-row\"><span>" + esc(item.meta || "Lesson") + "</span><span>" + (isOpen ? (ar ? "مفتوح" : "Unlocked") : (ar ? "مغلق" : "Locked")) + "</span></div>" +
+              "</div>" +
+            "</article>"
+          );
+        }).join("");
+
+        return "<div class=\"stage-header\"><h2>" + esc(ar ? st.titleAr : st.titleEn) + "</h2><span class=\"tag-chip\">" + items.length + "</span></div><div class=\"cards-grid\">" + cards + "</div>";
+      }).join("");
+
+      box.innerHTML = html || "<div class=\"panel-card\"><p style=\"margin:0;\">No matching lessons.</p></div>";
+    }
+
+    document.getElementById("searchInp").addEventListener("input", renderLessons);
+    document.getElementById("langSel").addEventListener("change", renderLessons);
+
+    function renderPreview() {
+      const code = document.getElementById("codeEditor").value;
+      const frame = document.getElementById("codePreview");
+      const doc = frame.contentDocument || frame.contentWindow.document;
+      doc.open();
+      doc.write("<!DOCTYPE html><html><head><meta charset=\"UTF-8\"></head><body style=\"font-family:Segoe UI,Tahoma,sans-serif;padding:12px;\">" + code + "</body></html>");
+      doc.close();
+    }
+
+    document.getElementById("runCodeBtn").addEventListener("click", renderPreview);
+    document.getElementById("copyCodeBtn").addEventListener("click", function () {
+      const val = document.getElementById("codeEditor").value;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(val).then(function () {
+          document.getElementById("copyStatus").textContent = "Copied ✓";
+        });
+      }
+    });
+
+    function currentQuizPool() {
+      const ar = lang === "ar";
+      const sel = document.getElementById("quizStageSel").value;
+      const base = sel === "ALL" ? APP.lessons : APP.lessons.filter(function (l) { return String(l.stage) === sel; });
+      return base.map(function (l) {
+        return {
+          name: "fq_" + l.id,
+          q: (ar ? l.titleAr : l.titleEn) + ": " + (ar ? l.quiz.qAr : l.quiz.qEn),
+          opts: l.quiz.opts.map(function (o) { return { v: o.v, t: ar ? o.tAr : o.tEn }; }),
+          ans: l.quiz.ans
+        };
+      });
+    }
+
+    function renderChallengeQuiz() {
+      const list = currentQuizPool();
+      document.getElementById("fullQuizResult").textContent = "";
+      document.getElementById("fullQuizList").innerHTML = list.map(function (item, idx) {
+        const opts = item.opts.map(function (o) {
+          return "<label class=\"q-opt\"><input type=\"radio\" name=\"" + item.name + "\" value=\"" + esc(o.v) + "\" /><span>" + esc(o.t) + "</span></label>";
+        }).join("");
+        return "<div class=\"q-card\"><div style=\"font-weight:700;\">" + (idx + 1) + ". " + esc(item.q) + "</div><div>" + opts + "</div></div>";
+      }).join("");
+    }
+
+    document.getElementById("quizStageSel").addEventListener("change", renderChallengeQuiz);
+    document.getElementById("clearFullQuizBtn").addEventListener("click", function () {
+      document.getElementById("fullQuizForm").reset();
+      document.getElementById("fullQuizResult").textContent = "";
+    });
+
+    document.getElementById("fullQuizForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const list = currentQuizPool();
+      const out = document.getElementById("fullQuizResult");
+      let score = 0;
+      for (let i = 0; i < list.length; i++) {
+        const picked = document.querySelector('input[name="' + list[i].name + '"]:checked');
+        if (!picked) {
+          out.textContent = "Please answer all questions first.";
+          out.className = "err";
+          return;
+        }
+        if (picked.value === list[i].ans) score++;
+      }
+      const p = getProg();
+      p.quiz = { score: score, total: list.length };
+      saveProg(p);
+      refreshStats();
+      out.textContent = "Score: " + score + " / " + list.length;
+      out.className = "ok";
+    });
+
+    document.getElementById("registerBtn").addEventListener("click", function () {
+      const u = document.getElementById("authUser").value.trim();
+      const pw = document.getElementById("authPass").value;
+      if (u.length < 2 || pw.length < 4) {
+        document.getElementById("authFeedback").textContent = "Enter username (2+) and password (4+).";
+        return;
+      }
+      const users = readJson(KEYS.users, {});
+      if (users[u]) {
+        document.getElementById("authFeedback").textContent = "User already exists.";
+        return;
+      }
+      users[u] = { password: pw, progress: readJson(KEYS.guest, emptyProg()) };
+      writeJson(KEYS.users, users);
+      localStorage.setItem(KEYS.session, u);
+      document.getElementById("authPass").value = "";
+      refreshStats();
+      renderLessons();
+    });
+
+    document.getElementById("loginBtn").addEventListener("click", function () {
+      const u = document.getElementById("authUser").value.trim();
+      const pw = document.getElementById("authPass").value;
+      const users = readJson(KEYS.users, {});
+      if (!users[u] || users[u].password !== pw) {
+        document.getElementById("authFeedback").textContent = "Invalid credentials.";
+        return;
+      }
+      localStorage.setItem(KEYS.session, u);
+      document.getElementById("authPass").value = "";
+      refreshStats();
+      renderLessons();
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", function () {
+      localStorage.removeItem(KEYS.session);
+      refreshStats();
+      renderLessons();
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", function () {
+      saveProg(emptyProg());
+      Object.keys(quizNotes).forEach(function (k) { delete quizNotes[k]; });
+      expandedCodeId = null;
+      refreshStats();
+      renderLessons();
+    });
+
+    document.getElementById("saveCfgBtn").addEventListener("click", function () {
+      const n = document.getElementById("cfgNameInp").value.trim();
+      const s = document.getElementById("cfgSubInp").value.trim();
+      if (n) APP.config.siteName = n;
+      if (s) APP.config.subLine = s;
+      saveAppData();
+      applyText();
+      document.getElementById("cfgMsg").textContent = "Saved ✓";
+    });
+
+    document.getElementById("addStageBtn").addEventListener("click", function () {
+      const en = document.getElementById("stEnInp").value.trim();
+      const ar = document.getElementById("stArInp").value.trim() || en;
+      if (!en && !ar) return;
+      const nextId = APP.stages.reduce(function (m, x) { return Math.max(m, x.id); }, 0) + 1;
+      APP.stages.push({ id: nextId, titleEn: en || ar, titleAr: ar || en });
+      saveAppData();
+      document.getElementById("stEnInp").value = "";
+      document.getElementById("stArInp").value = "";
+      refreshFilters();
+      renderLessons();
+      document.getElementById("stageMsg").textContent = "Stage added ✓";
+    });
+
+    document.getElementById("addLessonBtn").addEventListener("click", function () {
+      const stage = Number(document.getElementById("lsStageSel").value);
+      const l = (document.getElementById("lsLangInp").value.trim() || "HTML").toUpperCase();
+      const badge = document.getElementById("lsBadgeInp").value.trim() || "PRACTICE";
+      const title = document.getElementById("lsTitleInp").value.trim();
+      const desc = document.getElementById("lsDescInp").value.trim() || "Interactive lesson";
+      const runnable = document.getElementById("lsRunSel").value === "true";
+      const code = document.getElementById("lsCodeInp").value.trim() || "<p>Lesson</p>";
+      const q = document.getElementById("lsQuizQInp").value.trim();
+      const okOpt = document.getElementById("lsOptOkInp").value.trim();
+      const noOpt = document.getElementById("lsOptNoInp").value.trim();
+      if (!title || !q || !okOpt || !noOpt) {
+        document.getElementById("lessonMsg").textContent = "Fill title, question, and both options.";
+        return;
+      }
+      const nextOrd = orderedLessons(stage).length + 1;
+      APP.lessons.push({
+        id: "custom_" + Date.now(),
+        stage: stage,
+        order: nextOrd,
+        lang: l,
+        badge: badge,
+        icon: l.slice(0, 2),
+        titleEn: title,
+        titleAr: title,
+        descEn: desc,
+        descAr: desc,
+        meta: "5 min • Custom",
+        code: code,
+        runnable: runnable,
+        quiz: {
+          qEn: q,
+          qAr: q,
+          opts: [{ v: "ok", tEn: okOpt, tAr: okOpt }, { v: "no", tEn: noOpt, tAr: noOpt }],
+          ans: "ok"
+        }
+      });
+      saveAppData();
+      document.getElementById("lsTitleInp").value = "";
+      document.getElementById("lsDescInp").value = "";
+      document.getElementById("lsCodeInp").value = "";
+      document.getElementById("lsQuizQInp").value = "";
+      document.getElementById("lsOptOkInp").value = "";
+      document.getElementById("lsOptNoInp").value = "";
+      refreshFilters();
+      refreshStats();
+      renderLessons();
+      renderChallengeQuiz();
+      document.getElementById("lessonMsg").textContent = "Lesson added ✓";
+    });
+
+    document.getElementById("exportJsonBtn").addEventListener("click", function () {
+      document.getElementById("jsonBox").value = JSON.stringify(APP, null, 2);
+      document.getElementById("jsonMsg").textContent = "Exported JSON.";
+    });
+
+    document.getElementById("importJsonBtn").addEventListener("click", function () {
+      try {
+        const parsed = JSON.parse(document.getElementById("jsonBox").value);
+        if (!parsed || !Array.isArray(parsed.stages) || !Array.isArray(parsed.lessons)) throw new Error("bad");
+        APP = { config: Object.assign({}, DEFAULT_CONFIG, parsed.config || {}), stages: parsed.stages, lessons: parsed.lessons };
+        saveAppData();
+        applyText();
+        document.getElementById("jsonMsg").textContent = "Imported ✓";
+      } catch (e) {
+        document.getElementById("jsonMsg").textContent = "Invalid JSON.";
+      }
+    });
+
+    document.getElementById("resetDefaultDataBtn").addEventListener("click", function () {
+      localStorage.removeItem(KEYS.data);
+      APP = loadAppData();
+      applyText();
+      document.getElementById("jsonMsg").textContent = "Defaults restored ✓";
+    });
+
+    document.getElementById("codeEditor").value = APP.lessons[0] ? APP.lessons[0].code : "";
+    applyText();
+    renderPreview();
   </script>
 </body>
 </html>
